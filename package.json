@@ -1,0 +1,15 @@
+{
+  "name": "onlinedecoded-blackfriday",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Black Friday & Cyber Monday deals directory for blackfriday.onlinedecoded.com",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "node build.mjs && npx wrangler dev"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  // Cloudflare Worker "blackfriday" (blackfriday.onlinedecoded.com).
+  // The name must match the Worker's name in the Cloudflare dashboard.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blackfriday",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "build": {
+    "command": "node build.mjs"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
