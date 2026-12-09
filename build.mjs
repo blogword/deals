@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, CATEGORIES, DEALS, TOP20 } from './src/registry.mjs';
+import { REMOVED, statusOf } from './src/offers.mjs';
+import { prepareContent } from './src/content-record.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -46,15 +48,19 @@ for (const d of DEALS) {
 for (const s of TOP20) if (!DEAL[s]) throw new Error(`TOP20: unknown deal ${s}`);
 const inCat = (id) => DEALS.filter((d) => d.cat === id);
 const dealUrl = (d) => `/${d.cat}/${d.slug}/`;
+const status = d => statusOf(d, SITE.checked);
+const dates = d => d.start && d.end ? `${longDate(d.start)} – ${longDate(d.end)}` : d.start ? `From ${longDate(d.start)}; end not specified` : d.end ? `Through ${longDate(d.end)}; start not specified` : 'Dates not specified';
+const offerSummary = d => [d.discount, d.price && `Recorded price: ${d.price}`, d.base && `Regular: ${d.base}`, d.coupon && `Coupon: ${d.coupon}`, (d.start || d.end) && dates(d), status(d)].filter(Boolean).join(' · ');
 
 // ---- long-form content for each deal page (src/content/<category>.mjs)
 const CONTENT = {};
 for (const c of CATEGORIES) {
   const mod = (await import(`./src/content/${c.id}.mjs`)).default;
   for (const [slug, x] of Object.entries(mod)) {
+    if (REMOVED.has(slug)) continue;
     if (!DEAL[slug]) throw new Error(`src/content/${c.id}.mjs: content for unknown deal ${slug}`);
     if (DEAL[slug].cat !== c.id) throw new Error(`${slug}: content is in ${c.id}.mjs but the deal is in ${DEAL[slug].cat}`);
-    CONTENT[slug] = x;
+    CONTENT[slug] = prepareContent(slug, x);
   }
 }
 // Inline link markers in content: [aff|text] (this deal's affiliate link), [deal:slug|text] and [cat:id|text].
@@ -153,13 +159,16 @@ for (const d of DEALS) {
 <span class="tag">${esc(c.name)}</span><span class="badge">${esc(d.discount)}</span>
 <h1>${n} Black Friday Deal 2026</h1>
 <p>${esc(d.desc)}</p>
-<a class="btn" href="${esc(d.aff)}" target="_blank" rel="nofollow sponsored noopener">Get ${esc(d.discount)} on ${n} →</a>
+<a class="btn" href="${esc(d.aff)}" target="_blank" rel="nofollow sponsored noopener">Check current offer on ${n} →</a>
 
 <h2>Deal at a glance</h2>
 <table>
 <tr><th>Discount</th><td>${esc(d.discount)}</td></tr>
 <tr><th>Deal price</th><td>${esc(d.price || 'See offer page')}</td></tr>
 <tr><th>Regular price</th><td>${esc(d.base || 'Not listed on the offer page')}</td></tr>
+<tr><th>Campaign period</th><td>${esc(dates(d))}</td></tr>
+<tr><th>Status</th><td>${esc(status(d))}</td></tr>
+<tr><th>Coupon</th><td>${esc(d.coupon || 'Not specified')}</td></tr>
 <tr><th>Category</th><td><a href="/${c.id}/">${esc(c.name)}</a></td></tr>
 </table>
 
@@ -188,11 +197,11 @@ for (const c of CATEGORIES) {
   const list = inCat(c.id);
   const path = `/${c.id}/`;
   const description = `${list.length} Black Friday 2026 ${c.name.toLowerCase()} deals, including ${list.slice(0, 4).map((d) => d.name).join(', ')}. Compare discounts, deal prices and regular prices.`.slice(0, 158);
-  const rows = list.map((d) => `<tr><td><a href="${dealUrl(d)}">${esc(d.name)}</a></td><td>${esc(d.discount)}</td><td>${esc(d.price || 'See offer')}</td><td>${esc(d.base || '—')}</td></tr>`).join('');
+  const rows = list.map((d) => `<tr><td><a href="${dealUrl(d)}">${esc(d.name)}</a></td><td>${esc(d.discount)}<br><small>${esc(status(d))}</small></td><td>${esc(d.price || 'See offer')}</td><td>${esc(d.base || '—')}</td></tr>`).join('');
   const cards = list.map((d) => `<article class="deal"><span class="tag">${esc(d.discount)}</span>
 <h3><a href="${dealUrl(d)}">${esc(d.name)} Black Friday Deal</a></h3>
-<p><strong>${esc(d.discount)}</strong> · ${d.price ? esc(d.price) + (d.base ? ` (regular ${esc(d.base)})` : '') : 'See offer page for pricing'}<br>${esc(d.desc)}</p>
-<div class="row"><a class="claim" href="${esc(d.aff)}" target="_blank" rel="nofollow sponsored noopener">Get deal →</a><a class="more" href="${dealUrl(d)}">Details</a></div></article>`).join('');
+<p><strong>${esc(d.discount)}</strong> · ${esc(status(d))} · ${d.price ? esc(d.price) + (d.base ? ` (regular ${esc(d.base)})` : '') : 'See offer page for pricing'}<br>${esc(d.desc)}</p>
+<div class="row"><a class="claim" href="${esc(d.aff)}" target="_blank" rel="nofollow sponsored noopener">Check offer →</a><a class="more" href="${dealUrl(d)}">Details</a></div></article>`).join('');
   const body = `<div class="crumbs"><a href="/">All deals</a> › ${esc(c.name)}</div>
 <div class="card"><span class="tag">${list.length} deals</span>
 <h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p>
@@ -211,7 +220,7 @@ ${rows}</table></div>
 
 // ---- home page
 const HOME_FAQS = [
-  ['Where can I find the best Black Friday deals for 2026?', `This directory lists ${DEALS.length} Black Friday 2026 deals on web hosting, VPNs, AI writing tools, SEO software, and WordPress plugins, with discounts of up to 99% off. Each deal has its own page with the deal price and regular price.`],
+  ['Where can I find the best Black Friday deals for 2026?', `This directory lists ${DEALS.length} Black Friday 2026 deals on web hosting, VPNs, AI writing tools, SEO software, and WordPress plugins, including historical offers and current availability information. Each deal has its own page with recorded prices where available.`],
   ['When do the best Black Friday deals start in 2026?', 'Most software companies and hosting platforms start offering early Black Friday deals in mid-November 2026, running through Cyber Monday and Cyber Week.'],
   ['Do I need coupon codes for these Black Friday deals?', "Most deals listed here do not need a coupon code; the discount is shown on the provider's checkout page after you follow the deal link. Always confirm the final price and renewal rate before paying."],
 ];
@@ -227,11 +236,11 @@ const quickRow = (d, i) => `
           <td style="color:var(--muted); font-family:var(--font-mono); font-size:12px;">${i + 1}</td>
           <td><a class="provider-link" href="${dealUrl(d)}" style="color:#f8fafc; font-weight:700;">${esc(d.name)}</a></td>
           <td><span style="color:#818cf8; font-size:12px; font-weight:600;">${esc(label(d))}</span></td>
-          <td><span class="deal-badge-pill">${esc(d.discount)}</span></td>
+          <td><span class="deal-badge-pill">${esc(d.discount)}</span><br><small style="color:var(--muted)">${esc(status(d))}</small></td>
           <td>
             <div class="table-actions">
               <a href="${esc(d.aff)}" target="_blank" rel="nofollow sponsored noopener" class="btn-table">Claim Deal &rarr;</a>
-              <a class="btn-table-review" href="${dealUrl(d)}">Deal Details</a>
+              <a class="btn-table-review" href="${dealUrl(d)}">Check Full Details</a>
             </div>
           </td>
         </tr>`;
@@ -241,20 +250,26 @@ const dealCard = (d) => `
             <span class="deal-category-tag">${esc(label(d))}</span>
             <span class="deal-badge">${esc(d.discount)}</span>
           </div>
-          <h3><a href="${dealUrl(d)}">${esc(d.name)}</a></h3>
-          <p>${esc(d.desc)}</p>
+          <h2><a href="${dealUrl(d)}">${esc(d.name)}</a></h2>
+          <p class="deal-intro">${esc(d.desc)}</p>
+          <strong class="deal-subhead">Best features</strong>
+          <ul class="deal-features">${CONTENT[d.slug].features.slice(0,5).map(([name]) => `<li>${esc(plain(name))}</li>`).join('')}</ul>
+          <strong class="deal-subhead">2026 deal details</strong>
+          <p class="deal-offer">${esc(offerSummary(d))}${d.terms ? `<br>${esc(d.terms)}` : ''}</p>
           <div class="deal-card-footer">
-            <a href="${esc(d.aff)}" class="btn-claim" target="_blank" rel="nofollow sponsored noopener">Claim Deal${d.price ? ` (${esc(d.price)})` : ''} &rarr;</a>
-            <a class="btn-details" href="${dealUrl(d)}">Deal Details</a>
+            <a href="${esc(d.aff)}" class="btn-claim" target="_blank" rel="nofollow sponsored noopener">Claim Deal &rarr;</a>
+            <a class="btn-details" href="${dealUrl(d)}">Check Full Details</a>
           </div>
         </article>`;
+const searchCatalog = DEALS.map(d => ({ name:d.name, desc:d.desc, label:label(d), discount:d.discount, summary:offerSummary(d), href:dealUrl(d), aff:d.aff, search:(d.name+' '+d.desc+' '+label(d)+' '+d.discount+' '+d.slug).toLowerCase() }));
+const searchJson = JSON.stringify(searchCatalog).replace(/</g, '\\u003c');
 write('index.html', `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Best Black Friday Deals 2026: Up to 99% Off Software, Hosting, VPN &amp; AI Tools</title>
-  <meta name="description" content="Discover the best Black Friday deals of 2026: hand-checked discounts on WordPress hosting, privacy VPNs, AI writing assistants, SEO suites, and site builders. Save up to 99%.">
+  <title>Best Black Friday Deals 2026: Software, Hosting, VPN &amp; AI Tools</title>
+  <meta name="description" content="Discover the best Black Friday deals of 2026: 20 featured recommendations with offer dates, product features and links to detailed 2026 deal guides.">
   <meta name="keywords" content="Best Black Friday Deals, Best Black Friday Deals 2026, Black Friday Software Deals, Black Friday Hosting Deals, Best Black Friday VPN Deals, Black Friday AI Deals, Cyber Monday SaaS Discounts, Blogger Black Friday Deals">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="${SITE.url}/">
@@ -263,7 +278,7 @@ write('index.html', `<!DOCTYPE html>
   <link rel="apple-touch-icon" href="${SITE.icon}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Best Black Friday Deals 2026">
-  <meta property="og:title" content="Best Black Friday Deals 2026 — Save Up to 99% on Software, Hosting &amp; VPNs">
+  <meta property="og:title" content="Best Black Friday Deals 2026 — Software, Hosting &amp; VPNs">
   <meta property="og:description" content="${DEALS.length} Black Friday 2026 discounts on hosting, VPNs, SEO tools, WordPress plugins, and AI writing platforms.">
   <meta property="og:url" content="${SITE.url}/">
   <meta property="og:image" content="${SITE.url}/og-image.png">
@@ -279,7 +294,7 @@ write('index.html', `<!DOCTYPE html>
 </head>
 <body>
 
-  <div class="top-banner">⚡ Black Friday 2026: Save Up to 99% on the Best Tech, Hosting, AI &amp; VPN Deals</div>
+  <div class="top-banner">⚡ Black Friday 2026: Tech, Hosting, AI &amp; VPN Deals</div>
 
   <nav class="top-nav" aria-label="Main Category Navigation">
     <div class="wrap top-nav-inner">
@@ -294,9 +309,9 @@ ${CATEGORIES.map((c) => `        <li><a class="nav-link" data-cat="${c.id}" href
   <div id="catalogView">
     <header class="hero">
       <div class="wrap">
-        <div class="hero-badge">Verified Black Friday &amp; Cyber Monday Deals 2026</div>
+        <div class="hero-badge">Black Friday &amp; Cyber Monday Deals 2026</div>
         <h1>Best Black Friday Deals on Software &amp; Tech<br><span>Hand-Curated for High Performance</span></h1>
-        <p>Compare and grab the best Black Friday deals on managed web hosting, privacy VPNs, SEO software, and AI writing assistants.</p>
+        <p>Compare featured 2026 deals on hosting, VPNs, SEO and AI tools. See recorded promotion dates and check current prices before buying.</p>
       </div>
     </header>
 
@@ -325,8 +340,14 @@ ${CATEGORIES.map((c) => `        <li><a class="nav-link" data-cat="${c.id}" href
     </div>
 
     <main class="wrap">
-      <div class="deal-grid" id="dealsGrid">${DEALS.map(dealCard).join('')}
-        <p id="noDeals" hidden style="color:var(--muted); grid-column:1/-1; text-align:center; padding:30px 0;">No deals match your search. Try another keyword or category.</p>
+      <h2 class="featured-title" id="featuredTitle">Top ${top.length} Black Friday Deal Recommendations</h2>
+      <div class="deal-grid" id="dealsGrid">${top.map(dealCard).join('')}
+      </div>
+      <div class="deal-grid" id="searchResults" hidden>
+      </div>
+      <script type="application/json" id="searchCatalog">${searchJson}</script>
+      <div>
+        <p id="noDeals" hidden style="color:var(--muted); text-align:center; padding:30px 0;">No deals match your search. Try another keyword or category.</p>
       </div>
     </main>
 
@@ -400,7 +421,7 @@ write('404.html', `<!DOCTYPE html>
 <body>
   <main>
     <h1>Page not found</h1>
-    <p>This deal page doesn't exist or has been removed. Browse every current Black Friday 2026 deal on the homepage.</p>
+    <p>This deal page doesn't exist or has been removed. Browse the featured recommendations and category links on the homepage.</p>
     <a class="btn" href="/">See all Black Friday deals</a>
   </main>
 </body>
@@ -419,7 +440,7 @@ ${[url('/', SITE.checked, 'daily', '1.0'),
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml`);
 write('llms.txt', `# Black Friday & Cyber Monday 2026 Deals for Bloggers
 
-> A directory of Black Friday and Cyber Monday 2026 offers on web hosting, WordPress plugins, marketing, AI writing, SEO, design, VPN and utility software, run by OnlineDecoded.com. Each deal page explains the product, the offer terms published on the vendor's site (checked ${longDate(SITE.checked)}), plan prices, refund policy, alternatives and an FAQ. Deals marked "Best Deal" link to the vendor's current offer where no specific Black Friday terms were published.
+> A directory of Black Friday and Cyber Monday 2026 offers on web hosting, WordPress plugins, marketing, AI writing, SEO, design, VPN and utility software, run by OnlineDecoded.com. Each deal page explains the product, the offer terms published on the vendor's site (checked ${longDate(SITE.checked)}), plan prices, refund policy, alternatives and an FAQ. Campaign status and known dates are recorded separately. Offers marked unconfirmed should be checked with the merchant.
 
 ## Site Overview
 - URL: ${SITE.url}/

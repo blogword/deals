@@ -1,14 +1,16 @@
 // The deals directory: categories and every deal. build.mjs turns this, plus the long-form copy in
 // src/content/<category>.mjs, into the static site in dist/.
 
+import { applyOffer, REMOVED } from './offers.mjs';
+
 export const SITE = {
   name: 'OnlineDecoded Black Friday Deals',
   url: 'https://blackfriday.onlinedecoded.com',
-  parent: 'https://www.onlinedecoded.com/',
+  parent: 'https://onlinedecoded.com/',
   icon: 'https://www.onlinedecoded.com/wp-content/uploads/2026/08/cropped-favicon.png',
   // Dates shown on the site. Change them when the deals are re-checked.
-  checked: '2026-11-27',   // category pages, homepage table, sitemap, llms.txt
-  updated: '2026-12-04',   // deal pages
+  checked: '2026-12-09',   // category pages, homepage table, sitemap, llms.txt
+  updated: '2026-12-09',   // deal pages
   blackFriday: 'November 27',
   cyberMonday: 'November 30',
 };
@@ -70,7 +72,7 @@ export const TOP20 = [
 // Deal fields: slug, name, cat (category id), discount (badge text), price (deal price, '' if not published),
 // base (regular price, '' if not published), aff (affiliate link), desc (one-sentence summary).
 // The homepage grid order. Each category page lists its deals in this order too.
-export const DEALS = [
+const BASE_DEALS = [
   { slug: "surfshark-black-friday", name: "Surfshark", cat: "vpn-security", discount: "Best Deal", price: "", base: "", aff: "https://www.anrdoezrs.net/click-101854482-15830474", desc: "Surfshark is a VPN that hides your IP address and encrypts your traffic, bundled with ad and tracker blocking." },
   { slug: "privatevpn-black-friday", name: "PrivateVPN", cat: "vpn-security", discount: "80% OFF + 24 Mo Free", price: "$2.00/mo", base: "$9.90/mo", aff: "https://www.anrdoezrs.net/click-101854482-15049972", desc: "PrivateVPN is a Swedish VPN with over 200 servers in 63 countries, unlimited bandwidth and a zero data logging policy." },
   { slug: "adguard-vpn-black-friday", name: "AdGuard VPN", cat: "vpn-security", discount: "83% OFF", price: "", base: "", aff: "https://adguard.sjv.io/c/2440152/3888268/49891", desc: "AdGuard VPN comes from the makers of the AdGuard ad blocker." },
@@ -206,3 +208,5 @@ export const DEALS = [
   { slug: "parallels-black-friday", name: "Parallels Desktop", cat: "utilities", discount: "Best Deal", price: "", base: "", aff: "https://prf.hn/click/camref:1101lwD3T", desc: "Parallels Desktop runs Windows and Linux on a Mac without rebooting." },
   { slug: "systools-black-friday", name: "SysTools", cat: "utilities", discount: "Up to 66% OFF + Extra 15%", price: "", base: "", aff: "https://shop.systoolsgroup.com/affiliate.php?ACCOUNT=SYSTOOBY&AFFILIATE=108881&PATH=https%3A%2F%2Fwww.systoolsgroup.com%2Fproducts.html%3F%3FAFFILIATE%3D108881", desc: "SysTools sells data recovery, backup, migration, forensics and security software, including email and cloud migration tools." },
 ];
+
+export const DEALS = BASE_DEALS.filter(d => !REMOVED.has(d.slug)).map(applyOffer);
