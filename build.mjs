@@ -83,6 +83,27 @@ const plain = (html) => html.replace(/\[(?:aff|deal:[a-z0-9-]+|cat:[a-z0-9-]+)\|
 
 // ---- layout for category and deal pages
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>`;
+const TRUST = [
+  { path:'/about/', label:'About', title:'About OnlineDecoded BFCM Deals', description:'Learn who publishes OnlineDecoded BFCM Deals and how the directory helps readers compare software and hosting offers.', body:`<h1>About OnlineDecoded BFCM Deals</h1>
+<p>OnlineDecoded BFCM Deals is a deal guide from OnlineDecoded, operated by Umapathy Sekar, covering hosting, WordPress, SEO, AI, marketing, design and other digital tools.</p>
+<h2>What this website offers</h2><p>We organize seasonal promotions and standard offers, summarize product features and link to individual deal guides. Recorded discounts may be historical; availability and final checkout prices can change.</p>
+<h2>Who is behind the website?</h2><p>Umapathy Sekar is the founder of OnlineDecoded and has been blogging since 2013. Read the <a href="https://onlinedecoded.com/about/">OnlineDecoded author and website background</a> for more information.</p>
+<h2>How the website is funded</h2><p>Some links are affiliate links. We may earn a commission when you purchase through them at no additional cost to you. A listing does not imply that we have purchased or personally tested every product.</p>
+<p>See our <a href="/editorial-policy/">Editorial &amp; Verification Policy</a> or <a href="/contact/">contact us</a> with questions.</p>` },
+  { path:'/contact/', label:'Contact', title:'Contact OnlineDecoded BFCM Deals', description:'Contact OnlineDecoded BFCM Deals about corrections, offer updates and affiliate inquiries.', body:`<h1>Contact OnlineDecoded BFCM Deals</h1>
+<p>For questions about this directory, corrections to deal information or affiliate partnership inquiries, contact Umapathy Sekar at <a href="mailto:admin@onlinedecoded.com">admin@onlinedecoded.com</a>.</p>
+<h2>Report an incorrect or expired offer</h2><p>Please include the product name, the URL of our deal page, the details that need correcting and, if available, a link to the merchant announcement or checkout page.</p>
+<h2>Product support and purchases</h2><p>We do not sell or fulfill the products listed here. Contact the merchant directly for billing, refunds, account access or technical support.</p>
+<p>Learn more <a href="/about/">about us</a> and our <a href="/editorial-policy/">verification policy</a>.</p>` },
+  { path:'/editorial-policy/', label:'Editorial & Verification Policy', title:'Editorial & Verification Policy | OnlineDecoded BFCM Deals', description:'How OnlineDecoded BFCM Deals sources offers, records campaign dates, handles uncertainty and discloses affiliate relationships.', body:`<h1>Editorial &amp; Verification Policy</h1>
+<p>This policy describes how OnlineDecoded BFCM Deals records and presents promotional information.</p>
+<h2>Sources and verification</h2><p>We use merchant websites, promotional announcements, affiliate communications and other reported campaign information. Official merchant sources take priority when available. Information from secondary sources or supplied by the site owner is not automatically independently verified; the deal records identify the available source type.</p>
+<h2>Dates, pricing and availability</h2><p>We record known campaign dates, plan restrictions, coupon codes and renewal terms when available. We distinguish historical, standard, expired and unconfirmed offers. A date or price that is missing is not a guarantee of availability. An update date reflects the record update, not necessarily a fresh checkout test of every merchant. Always confirm final price, taxes, billing term, eligibility and renewal charges with the merchant before purchasing.</p>
+<h2>Editorial selection and affiliate disclosure</h2><p>Featured recommendations cover tools relevant to bloggers and website owners. Some links earn us a commission at no additional cost to the purchaser. Affiliate participation may affect which offers are included. We do not present every listing as a hands-on product test or guarantee the lowest price.</p>
+<h2>Corrections</h2><p>Readers and merchants can report inaccurate information through our <a href="/contact/">contact page</a>. We review the evidence and update records when appropriate.</p>
+<p>Read more <a href="/about/">about OnlineDecoded BFCM Deals</a>.</p>` }
+];
+const trustNav = () => `<nav class="footer-cats" aria-label="About and policies">${TRUST.map(t=>`<a href="${t.path}">${esc(t.label)}</a>`).join('')}</nav>`;
 function page({ path, title, description, body, jsonld, active, updated }) {
   const url = SITE.url + path;
   return `<!DOCTYPE html>
@@ -112,19 +133,30 @@ ${ld(jsonld)}
 <body>
 <div class="top-banner">⚡ Black Friday &amp; Cyber Monday 2026 software, hosting, AI &amp; VPN deals</div>
 <nav class="top-nav" aria-label="Deal categories"><div class="wrap top-nav-inner">
-<a class="brand" href="/">BFCM<span>BloggerDeals</span></a><ul class="nav"><li><a href="/">All Deals</a></li>${CATEGORIES.map((c) => `<li><a href="/${c.id}/"${c.id === active ? ' class="active"' : ''}>${esc(c.name)}</a></li>`).join('')}</ul></div></nav>
+<a class="brand" href="/">OnlineDecoded <span>BFCM Deals</span></a><ul class="nav"><li><a href="/">All Deals</a></li>${CATEGORIES.map((c) => `<li><a href="/${c.id}/"${c.id === active ? ' class="active"' : ''}>${esc(c.name)}</a></li>`).join('')}</ul></div></nav>
 <main class="wrap">
 ${body}
 </main>
 <footer><div class="wrap">
+${trustNav()}
 <p>Affiliate disclosure: some links on this page are affiliate links. If you buy through them, OnlineDecoded may earn a commission at no extra cost to you.</p>
-<p><a href="/">All Black Friday deals</a> · <a href="${SITE.parent}">OnlineDecoded.com</a> · Updated ${updated}</p>
+<p>© 2026 ${esc(SITE.name)} · <a href="/">All Black Friday deals</a> · <a href="${SITE.parent}">OnlineDecoded.com</a> · Updated ${updated}</p>
 </div></footer>
 </body>
 </html>
 `;
 }
 const crumbsLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + path })) });
+
+// ---- trust pages
+for (const t of TRUST) {
+  write(t.path.slice(1) + 'index.html', page({
+    path:t.path, title:t.title, description:t.description,
+    body:`<div class="crumbs"><a href="/">Home</a> › ${esc(t.label)}</div><article class="card">${t.body}</article>`,
+    updated:SITE.updated,
+    jsonld:{'@context':'https://schema.org','@graph':[crumbsLd([['Home','/'],[t.label,t.path]]),{'@type':t.path==='/about/'?'AboutPage':t.path==='/contact/'?'ContactPage':'WebPage',url:SITE.url+t.path,name:t.title,description:t.description,isPartOf:{'@id':SITE.url+'/#website'}}]}
+  }));
+}
 
 // ---- deal pages
 const blocks = (list, d) => list.map((p) => (/^<(table|ul|ol|div|h3)[ >]/.test(p) ? links(p, d) : `<p>${links(p, d)}</p>`)).join('\n');
@@ -227,7 +259,7 @@ const HOME_FAQS = [
 const label = (d) => CAT[d.cat].label;
 const top = TOP20.map((s) => DEAL[s]);
 const homeJsonld = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: 'Best Black Friday Deals 2026 Directory', description: 'Comprehensive list of the best Black Friday and Cyber Monday 2026 tech, software, hosting, and VPN deals.', publisher: { '@type': 'Organization', name: 'OnlineDecoded', url: SITE.parent } },
+  { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, description: 'Comprehensive list of the best Black Friday and Cyber Monday 2026 tech, software, hosting, and VPN deals.', publisher: { '@type': 'Organization', name: 'OnlineDecoded', url: SITE.parent } },
   { '@type': 'ItemList', name: 'Best Black Friday Deals 2026 - Top Picks', numberOfItems: top.length, itemListElement: top.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${d.name} Black Friday Deal`, url: SITE.url + dealUrl(d) })) },
   { '@type': 'FAQPage', mainEntity: HOME_FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ] };
@@ -270,14 +302,13 @@ write('index.html', `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Best Black Friday Deals 2026: Software, Hosting, VPN &amp; AI Tools</title>
   <meta name="description" content="Discover the best Black Friday deals of 2026: 20 featured recommendations with offer dates, product features and links to detailed 2026 deal guides.">
-  <meta name="keywords" content="Best Black Friday Deals, Best Black Friday Deals 2026, Black Friday Software Deals, Black Friday Hosting Deals, Best Black Friday VPN Deals, Black Friday AI Deals, Cyber Monday SaaS Discounts, Blogger Black Friday Deals">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="${SITE.url}/">
   <meta name="theme-color" content="#090a0f">
   <link rel="icon" href="${SITE.icon}" sizes="any">
   <link rel="apple-touch-icon" href="${SITE.icon}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Best Black Friday Deals 2026">
+  <meta property="og:site_name" content="${esc(SITE.name)}">
   <meta property="og:title" content="Best Black Friday Deals 2026 — Software, Hosting &amp; VPNs">
   <meta property="og:description" content="${DEALS.length} Black Friday 2026 discounts on hosting, VPNs, SEO tools, WordPress plugins, and AI writing platforms.">
   <meta property="og:url" content="${SITE.url}/">
@@ -298,7 +329,7 @@ write('index.html', `<!DOCTYPE html>
 
   <nav class="top-nav" aria-label="Main Category Navigation">
     <div class="wrap top-nav-inner">
-      <a class="brand-logo" href="/">BFCM<span>BloggerDeals</span></a>
+      <a class="brand-logo" href="/">OnlineDecoded <span>BFCM Deals</span></a>
       <ul class="nav-menu-list" id="topNavMenu">
         <li><a class="nav-link active" data-cat="all" href="/">All Deals</a></li>
 ${CATEGORIES.map((c) => `        <li><a class="nav-link" data-cat="${c.id}" href="/${c.id}/">${esc(c.nav)}</a></li>`).join('\n')}
@@ -354,7 +385,7 @@ ${CATEGORIES.map((c) => `        <li><a class="nav-link" data-cat="${c.id}" href
     <section class="faq-section">
       <div class="wrap" style="max-width:860px;">
         <h2>Black Friday Deals 2026: FAQ</h2>
-${HOME_FAQS.map(([q, a]) => `        <div class="faq-item"><h4>${esc(q)}</h4><p>${esc(a)}</p></div>`).join('\n')}
+${HOME_FAQS.map(([q, a]) => `        <div class="faq-item"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('\n')}
       </div>
     </section>
 
@@ -396,7 +427,8 @@ ${HOME_FAQS.map(([q, a]) => `        <div class="faq-item"><h4>${esc(q)}</h4><p>
       <nav class="footer-cats" aria-label="Deal categories">
 ${CATEGORIES.map((c) => `        <a href="/${c.id}/">${esc(c.footer)}</a>`).join('\n')}
       </nav>
-      <p style="margin-bottom:8px;">© 2026 BFCM Blogger Deals. Powered by <a href="${SITE.parent}">OnlineDecoded.com</a>, a blog about blogging, WordPress, hosting and affiliate marketing.</p>
+      ${trustNav()}
+      <p style="margin-bottom:8px;">© 2026 ${esc(SITE.name)}. Powered by <a href="${SITE.parent}">OnlineDecoded.com</a>, a blog about blogging, WordPress, hosting and affiliate marketing.</p>
       <p style="font-size:12px; color:#64748b;">Disclosures: When you buy through our links, we may earn an affiliate commission at no additional cost to you.</p>
     </div>
   </footer>
@@ -410,7 +442,7 @@ write('404.html', `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page not found | Best Black Friday Deals 2026</title>
+  <title>Page not found | ${esc(SITE.name)}</title>
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#090a0f">
   <link rel="icon" href="${SITE.icon}" sizes="any">
@@ -434,13 +466,14 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[url('/', SITE.checked, 'daily', '1.0'),
   ...CATEGORIES.map((c) => url(`/${c.id}/`, SITE.checked, 'daily', '0.8')),
+  ...TRUST.map(t => url(t.path, SITE.updated, 'monthly', '0.5')),
   ...DEALS.map((d) => url(dealUrl(d), SITE.updated, 'weekly', '0.6'))].join('\n')}
 </urlset>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml`);
-write('llms.txt', `# Black Friday & Cyber Monday 2026 Deals for Bloggers
+write('llms.txt', `# ${SITE.name}
 
-> A directory of Black Friday and Cyber Monday 2026 offers on web hosting, WordPress plugins, marketing, AI writing, SEO, design, VPN and utility software, run by OnlineDecoded.com. Each deal page explains the product, the offer terms published on the vendor's site (checked ${longDate(SITE.checked)}), plan prices, refund policy, alternatives and an FAQ. Campaign status and known dates are recorded separately. Offers marked unconfirmed should be checked with the merchant.
+> A directory of Black Friday and Cyber Monday 2026 offers on web hosting, WordPress plugins, marketing, AI writing, SEO, design, VPN and utility software, run by OnlineDecoded.com. Each deal page explains the product, recorded offer terms from merchant and other available sources (records updated ${longDate(SITE.checked)}), plan prices, refund policy, alternatives and an FAQ. Campaign status and known dates are recorded separately. Offers marked unconfirmed should be checked with the merchant.
 
 ## Site Overview
 - URL: ${SITE.url}/
@@ -456,6 +489,9 @@ ${c.llms} Category page: ${SITE.url}/${c.id}/
 
 ${inCat(c.id).map((d) => `- [${d.name}](${SITE.url}${dealUrl(d)}): ${d.discount}`).join('\n')}
 `).join('')}
+## About and Policies
+${TRUST.map(t=>`- [${t.label}](${SITE.url}${t.path})`).join('\n')}
+
 ## Affiliate Disclosure
 Links to merchants on this site are affiliate links. OnlineDecoded may earn a commission if you buy through them, at no extra cost to you. Prices and terms can change at any time; always confirm on the merchant's checkout page.
 

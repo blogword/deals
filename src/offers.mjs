@@ -1136,15 +1136,15 @@ export const OFFERS = {
     "status": ""
   },
   "wp-engine": {
-    "discount": "Check Current Offer",
+    "discount": "4 Months Free",
     "start": "",
     "end": "",
     "price": "",
     "base": "",
     "coupon": "",
-    "terms": "No confirmed dedicated 2026 Black Friday offer found; check current Essential plan pricing.",
-    "source": "Previously researched 2026 merchant / secondary-source information",
-    "status": "unconfirmed"
+    "terms": "WP Engine offered four months free on eligible hosting. Exact campaign dates, eligible plans and current availability are not confirmed; check the merchant's current terms.",
+    "source": "User-supplied 2026 campaign information",
+    "status": ""
   },
   "accuweb-hosting": {
     "discount": "Check reseller offer",

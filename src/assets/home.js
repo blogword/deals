@@ -40,7 +40,15 @@
   // ---- popup: desktop only (no timed popups on mobile, per Google's intrusive-interstitial guideline)
   const overlay = document.getElementById('popupOverlay');
   let triggered = false;
-  const openPopup = () => { if (triggered || !overlay) return; triggered = true; overlay.classList.add('open'); };
+  const desktop = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
+  const started = Date.now();
+  const openPopup = () => {
+    if (triggered || !overlay || !desktop.matches || Date.now() - started < 45000) return;
+    if (document.visibilityState !== 'visible') return;
+    triggered = true;
+    overlay.classList.add('open');
+    document.getElementById('popupClose')?.focus();
+  };
   const closePopup = () => { if (overlay) overlay.classList.remove('open'); };
   if (overlay) {
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closePopup(); });
@@ -48,9 +56,9 @@
     if (close) close.addEventListener('click', closePopup);
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopup(); });
-  if (window.matchMedia('(min-width: 769px)').matches) {
+  if (desktop.matches) {
+    // Exit intent only, after at least 45 seconds. No timed or mobile overlay.
     document.addEventListener('mouseleave', (e) => { if (e.clientY <= 0) openPopup(); });
-    setTimeout(openPopup, 30000);
   }
 
   // ---- legacy router: old #/<category>/<slug>/ links go to the real static page

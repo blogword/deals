@@ -6,7 +6,7 @@
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
   "build": {
-    "command": "node build.mjs"
+    "command": "node scripts/check.mjs && node build.mjs"
   },
   "assets": {
     "directory": "./dist",

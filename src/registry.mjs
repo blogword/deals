@@ -4,10 +4,10 @@
 import { applyOffer, REMOVED } from './offers.mjs';
 
 export const SITE = {
-  name: 'OnlineDecoded Black Friday Deals',
+  name: 'OnlineDecoded BFCM Deals',
   url: 'https://blackfriday.onlinedecoded.com',
-  parent: 'https://onlinedecoded.com/',
-  icon: 'https://www.onlinedecoded.com/wp-content/uploads/2026/08/cropped-favicon.png',
+  parent: 'https://onlinedecoded.com',
+  icon: 'https://onlinedecoded.com/wp-content/uploads/2026/08/cropped-favicon.png',
   // Dates shown on the site. Change them when the deals are re-checked.
   checked: '2026-12-09',   // category pages, homepage table, sitemap, llms.txt
   updated: '2026-12-09',   // deal pages
