@@ -355,6 +355,7 @@ export default {
       `Add due dates and owners to topics to use the Gantt view.`,
       `Link topics to files in SharePoint or OneDrive for one source of truth.`,
       `Export maps to Word as an outline for long documents.`,
+      `Start from a built-in template for meetings or project plans, then adapt it, rather than drawing every map from scratch.`,
     ],
     verdict: [
       `MindManager is one of the most capable mind-mapping and planning tools available. It suits professionals and teams who plan complex projects, and Black Friday is a good time to lock in the annual price.`,
