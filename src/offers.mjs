@@ -1402,6 +1402,7 @@ export const OFFERS = {
 };
 export const AFFILIATES = {
   "flyingpress": "https://onlinedecoded.com/go/flyingpress/",
+  "bluehost": "https://onlinedecoded.com/go/bluehost/",
   "interserver": "https://onlinedecoded.com/go/interserver/",
   "seo-powersuite": "https://onlinedecoded.com/go/seopowersuitediscount/",
   "themeisle": "https://onlinedecoded.com/go/themeisle/",
