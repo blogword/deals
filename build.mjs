@@ -468,7 +468,7 @@ ${homeCards(HOME_TRUST)}
 
     <section class="faq-section">
       <div class="wrap" style="max-width:860px;">
-        <h2>Black Friday Guides on OnlineDecoded</h2>
+        <h2>Buying Guides on OnlineDecoded</h2>
 ${HOME_GUIDES.map(([p, t, why]) => `        <div class="faq-item"><h3><a href="${SITE.parent}/${p}/">${esc(t)}</a></h3><p>${esc(why)}</p></div>`).join('\n')}
       </div>
     </section>

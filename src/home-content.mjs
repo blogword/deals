@@ -32,12 +32,12 @@ export const HOME_TRUST = [
 ];
 
 export const HOME_GUIDES = [
-  ['best-black-friday-deals-for-bloggers', 'Best Black Friday deals for bloggers', 'A shortlist of the most useful tools for bloggers this season.'],
-  ['best-black-friday-web-hosting-deals', 'Best Black Friday web hosting deals', 'More than 30 hosts compared by type, with renewal prices.'],
-  ['black-friday-wordpress-deals', 'Black Friday WordPress deals', 'Tested theme and plugin picks for WordPress sites.'],
-  ['best-black-friday-seo-tools-deals', 'Best Black Friday SEO tool deals', 'Keyword, audit and rank tracking tools worth buying on sale.'],
-  ['best-black-friday-vpn-deals', 'Best Black Friday VPN deals', 'Tested VPN offers and what to check before a long plan.'],
   ['how-to-buy-web-hosting', 'How to buy web hosting', 'What to check before you choose a host.'],
+  ['best-wordpress-hosting-providers', 'Best WordPress hosting providers', 'Hosts compared for speed, support and renewal prices.'],
+  ['best-wordpress-plugins', 'Best WordPress plugins', 'The plugins worth installing on a new WordPress site.'],
+  ['complete-seo-guide', 'Complete SEO guide', 'How search rankings work and what to fix first.'],
+  ['best-ai-writing-tools', 'Best AI writing tools tested', 'Which AI writing tools are worth paying for.'],
+  ['nordvpn-review', 'NordVPN review', 'Speed, privacy and streaming results from our testing.'],
 ];
 
 export const HOME_FAQS_EXTRA = [
