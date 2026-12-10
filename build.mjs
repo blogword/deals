@@ -213,7 +213,7 @@ for (const d of DEALS) {
     e.tips && [`Tips to get more value from ${n}`, ul(e.tips, d)],
     e.verdict && [`Our verdict on ${n}`, blocks(e.verdict, d)],
     reading.length && [`Further reading on OnlineDecoded`, `<ul class="list">${reading.map(([p, t, why]) => `<li><a href="${SITE.parent}/${p}/">${esc(t)}</a>${why ? `: ${esc(why)}` : ''}</li>`).join('')}</ul>`],
-    [`${n} Black Friday FAQ`, x.faqs.map(([q, a]) => `<h3 class="q">${links(q, d)}</h3>\n<p>${links(a, d)}</p>`).join('\n') + `\n<p class="note" style="margin-top:6px">${links(x.checked, d)}</p>`],
+    [`${n} Black Friday FAQ`, x.faqs.map(([q, a]) => `<h3 class="q">${links(q, d)}</h3>\n<p>${links(a, d)}</p>`).join('\n')],
   ].filter(Boolean);
   const body = `<div class="crumbs"><a href="/">All deals</a> › <a href="/${c.id}/">${esc(c.name)}</a> › ${n}</div>
 <div class="card">

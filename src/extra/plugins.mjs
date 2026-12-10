@@ -766,6 +766,7 @@ export default {
       `Use conditional logic.`,
       `Install WP Mail SMTP.`,
       `Use Formidable's application templates for common projects such as directories.`,
+      `Build one calculator or quiz on a staging copy first, so you can check the logic before it goes on a live page.`,
     ],
     verdict: [
       `Formidable Forms is the best choice for calculators and data-driven forms.`,
@@ -1572,6 +1573,7 @@ export default {
       `Test with client roles.`,
       `Consider lifetime licences.`,
       `Add a support contact widget to client dashboards.`,
+      `Export your dashboard settings after setup so you can copy the same admin layout to other client sites.`,
     ],
     verdict: [
       `WP Adminify is a handy all-in-one admin customiser for agencies.`,
@@ -1733,6 +1735,7 @@ export default {
       `Consider lifetime All-Inclusive.`,
       `Test on staging.`,
       `Start with JetEngine's ready-made dynamic templates to learn how listings work.`,
+      `Activate only the JetPlugins you need, because loading the whole suite adds scripts that can slow pages down.`,
     ],
     verdict: [
       `Crocoblock is a powerful toolkit for dynamic WordPress sites.`,
@@ -2012,6 +2015,7 @@ export default {
       `Pair with Astra.`,
       `Consider bundles.`,
       `Enable only the widgets you use to keep pages light.`,
+      `Turn off unused widgets in the plugin settings so only the scripts for widgets you use are loaded.`,
     ],
     verdict: [
       `Ultimate Addons is a reliable Elementor add-on pack.`,
@@ -2064,6 +2068,7 @@ export default {
       `White label for clients.`,
       `Pair with Astra.`,
       `Consider lifetime.`,
+      `Disable the modules you do not use in the settings panel to keep the page builder fast and the editor tidy.`,
     ],
     verdict: [
       `It is a strong add-on for Beaver Builder users.`,
@@ -2173,6 +2178,7 @@ export default {
       `Use lightbox.`,
       `Keep layouts consistent.`,
       `Refresh website screenshots after major redesigns.`,
+      `Add a handful of sample projects first and check how the grid looks on mobile before importing your full portfolio.`,
     ],
     verdict: [
       `WP Portfolio is a simple portfolio solution.`,

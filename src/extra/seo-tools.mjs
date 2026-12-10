@@ -248,6 +248,7 @@ export default {
       `Use the Keyword Explorer before writing a title, not after.`,
       `Update old video descriptions in bulk when links change.`,
       `Upgrade to Legend only when you are ready to test thumbnails.`,
+      `Run the A/B thumbnail test on an older video with steady views first, so you can see whether the tool moves your click-through rate.`,
     ],
     verdict: [
       `TubeBuddy is one of the best tools for growing a YouTube channel. A/B testing alone can justify the cost for active creators.`,
