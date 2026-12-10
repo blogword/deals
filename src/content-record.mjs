@@ -27,6 +27,12 @@ export function prepareContent(slug, raw) {
   const summary = headline + d.discount + '. ' + dateRange(d) + '. Status: ' + status + '.';
   x.details = [summary, ...(d.terms ? [d.terms] : []), ...(d.price ? ['Recorded promotional price: ' + d.price + (d.base ? ' (regular: ' + d.base + ')' : '') + '.'] : []), ...(d.coupon ? ['Recorded coupon: ' + d.coupon + '. Check eligibility before use.'] : []), 'Confirm current pricing and terms on the merchant website.'];
   x.faqs = [['What was the recorded 2026 offer?', summary + (d.terms ? ' ' + d.terms : '')], ...x.faqs.filter(([q,a]) => !offerText.test(q) && !offerText.test(a))];
-  x.checked = 'Campaign record updated ' + SITE.checked + '. Source: ' + d.source + '. Missing details have not been inferred.';
+  // A coupon FAQ built from the deal record, unless the page already answers it.
+  if (!x.faqs.some(([q]) => /coupon|code/i.test(q))) {
+    const code = d.coupon && /^[A-Z0-9]{3,}/.test(d.coupon) ? d.coupon : '';
+    x.faqs.push([`Do I need a coupon code for the ${d.name} deal?`, code
+      ? `Yes. The recorded code is ${code}. Enter it at checkout and make sure the discount shows in the order total before you pay, because codes can be limited to certain plans or end early.`
+      : `No coupon code is recorded for this offer. Open the deal link and check that the discounted price shows at checkout before you pay; if it does not, the promotion may have ended or changed.`]);
+  }
   return x;
 }

@@ -957,6 +957,7 @@ export default {
       `Use auto-renew on important domains.`,
       `Avoid unnecessary add-ons at checkout.`,
       `Compare EasyWP plans with specialist hosts if speed matters.`,
+      `Turn on auto-renew and domain lock as soon as you register, so the name cannot lapse or be moved without your approval.`,
     ],
     verdict: [
       `Namecheap is a convenient, low-cost registrar with useful hosting and email extras, especially attractive during its Black Friday sales.`,
@@ -1160,6 +1161,7 @@ export default {
       `Avoid add-ons you do not need.`,
       `Secure your account with 2FA.`,
       `Register common misspellings of your brand and forward them to your main site.`,
+      `Check the renewal price for your extension before checkout, because many first-year domain prices rise in year two.`,
     ],
     verdict: [
       `Domain.com is convenient for buying a domain with email and a simple site in one place.`,
