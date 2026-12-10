@@ -1,7 +1,7 @@
 # deals
 
 Black Friday & Cyber Monday 2026 deals for bloggers: **blackfriday.onlinedecoded.com**.
-132 deals in 8 categories, each with its own page, plus category pages, a searchable homepage, `sitemap.xml` and `llms.txt`.
+137 deals in 8 categories, each with its own page, plus category pages, a searchable homepage, `sitemap.xml` and `llms.txt`.
 
 Built the same way as [tools.onlinedecoded.com](https://github.com/blogword/tools): no frameworks and no npm
 dependencies. One Node script generates every page as static HTML into `dist/`, which a Cloudflare Worker serves.

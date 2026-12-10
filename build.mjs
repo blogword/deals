@@ -6,6 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { SITE, CATEGORIES, DEALS, TOP20 } from './src/registry.mjs';
 import { REMOVED, statusOf } from './src/offers.mjs';
 import { prepareContent } from './src/content-record.mjs';
+import { READING } from './src/reading.mjs';
+
+// Deal pages must carry at least this many words of body text (checked after the build).
+const MIN_WORDS = Number(process.env.MIN_WORDS ?? 1200);
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -61,6 +65,18 @@ for (const c of CATEGORIES) {
     if (!DEAL[slug]) throw new Error(`src/content/${c.id}.mjs: content for unknown deal ${slug}`);
     if (DEAL[slug].cat !== c.id) throw new Error(`${slug}: content is in ${c.id}.mjs but the deal is in ${DEAL[slug].cat}`);
     CONTENT[slug] = prepareContent(slug, x);
+  }
+}
+// ---- expanded copy for each deal page (src/extra/<category>.mjs): plans, uses, compare, tips, verdict, faqs
+const EXTRA = {};
+for (const c of CATEGORIES) {
+  let mod = {};
+  try { mod = (await import(`./src/extra/${c.id}.mjs`)).default; } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e; }
+  for (const [slug, e] of Object.entries(mod)) {
+    if (REMOVED.has(slug)) continue;
+    if (!DEAL[slug]) throw new Error(`src/extra/${c.id}.mjs: copy for unknown deal ${slug}`);
+    if (DEAL[slug].cat !== c.id) throw new Error(`${slug}: extra copy is in ${c.id}.mjs but the deal is in ${DEAL[slug].cat}`);
+    EXTRA[slug] = e;
   }
 }
 // Inline link markers in content: [aff|text] (this deal's affiliate link), [deal:slug|text] and [cat:id|text].
@@ -164,6 +180,9 @@ const ul = (list, d, cls = 'list') => `<ul class="${cls}">${list.map((x) => `<li
 for (const d of DEALS) {
   const x = CONTENT[d.slug];
   const c = CAT[d.cat];
+  const e = EXTRA[d.slug] || {};
+  if (x && e.faqs) x.faqs = [...x.faqs, ...e.faqs];
+  const reading = READING[d.slug] || [];
   if (!x) throw new Error(`No content written for ${d.slug} (src/content/${d.cat}.mjs)`);
   for (const k of ['about', 'steps', 'features', 'pros', 'cons', 'alternatives', 'details', 'fit', 'faqs', 'checked']) if (!x[k]) throw new Error(`${d.slug}: content is missing ${k}`);
   for (const [s] of x.alternatives) if (!DEAL[s] || s === d.slug) throw new Error(`${d.slug}: bad alternative ${s}`);
@@ -178,12 +197,18 @@ for (const d of DEALS) {
     [`What is ${n}?`, blocks(x.about, d)],
     [`How to grab the ${n} Black Friday deal`, ul(x.steps, d, 'steps').replace(/^<ul/, '<ol').replace(/ul>$/, 'ol>')],
     [`Best ${n} features`, `<ul class="list">${x.features.map(([a, b]) => `<li><strong>${links(a, d)}:</strong> ${links(b, d)}</li>`).join('')}</ul>`],
+    e.plans && [`${n} plans and what you get`, blocks(e.plans, d)],
+    e.uses && [`How people use ${n}`, `<ul class="list">${e.uses.map(([a, b]) => `<li><strong>${links(a, d)}:</strong> ${links(b, d)}</li>`).join('')}</ul>`],
     [`${n} pros and cons`, `<div class="pc"><div class="pro"><h3>Pros</h3>${ul(x.pros, d)}</div><div class="con"><h3>Cons</h3>${ul(x.cons, d)}</div></div>`],
     [`Best ${n} alternatives`, `<ul class="list">${x.alternatives.map(([s, t]) => `<li><a href="${dealUrl(DEAL[s])}">${esc(DEAL[s].name)}</a> (${esc(DEAL[s].discount)}): ${links(t, d)}</li>`).join('')}</ul>`],
+    e.compare && [`How ${n} compares with the alternatives`, blocks(e.compare, d)],
     [`${n} Black Friday 2026 deal details`, blocks(x.details, d)],
     [`Who ${n} is a good fit for`, ul(x.fit, d)],
     x.check && ['Things to check first', ul(x.check, d)],
     x.refund && ['Refund policy and free trial', blocks(x.refund, d)],
+    e.tips && [`Tips to get more value from ${n}`, ul(e.tips, d)],
+    e.verdict && [`Our verdict on ${n}`, blocks(e.verdict, d)],
+    reading.length && [`Further reading on OnlineDecoded`, `<ul class="list">${reading.map(([p, t, why]) => `<li><a href="${SITE.parent}/${p}/">${esc(t)}</a>${why ? `: ${esc(why)}` : ''}</li>`).join('')}</ul>`],
     [`${n} Black Friday FAQ`, x.faqs.map(([q, a]) => `<h3 class="q">${links(q, d)}</h3>\n<p>${links(a, d)}</p>`).join('\n') + `\n<p class="note" style="margin-top:6px">${links(x.checked, d)}</p>`],
   ].filter(Boolean);
   const body = `<div class="crumbs"><a href="/">All deals</a> › <a href="/${c.id}/">${esc(c.name)}</a> › ${n}</div>
@@ -498,5 +523,15 @@ Links to merchants on this site are affiliate links. OnlineDecoded may earn a co
 ## Sitemap
 ${SITE.url}/sitemap.xml
 `);
+
+// ---- word-count check: every deal page needs MIN_WORDS words inside <main>
+const thin = [];
+for (const d of DEALS) {
+  const html = readFileSync(join(OUT, d.cat, d.slug, 'index.html'), 'utf8');
+  const main = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [, html])[1];
+  const words = main.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+  if (words < MIN_WORDS) thin.push(`${dealUrl(d)} (${words} words)`);
+}
+if (thin.length) { console.error(`${thin.length} deal pages are under ${MIN_WORDS} words:\n  ` + thin.join('\n  ')); process.exit(1); }
 
 console.log(`Built ${DEALS.length} deal pages and ${CATEGORIES.length} category pages into dist/`);
