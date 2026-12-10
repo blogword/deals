@@ -6,6 +6,11 @@ import { fileURLToPath } from 'node:url';
 import { SITE, CATEGORIES, DEALS, TOP20 } from './src/registry.mjs';
 import { REMOVED, statusOf } from './src/offers.mjs';
 import { prepareContent } from './src/content-record.mjs';
+import { READING } from './src/reading.mjs';
+import { HOME_INTRO, HOME_CATEGORIES, HOME_TIPS, HOME_TRUST, HOME_GUIDES, HOME_FAQS_EXTRA } from './src/home-content.mjs';
+
+// Deal pages must carry at least this many words of body text (checked after the build).
+const MIN_WORDS = Number(process.env.MIN_WORDS ?? 1200);
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -61,6 +66,18 @@ for (const c of CATEGORIES) {
     if (!DEAL[slug]) throw new Error(`src/content/${c.id}.mjs: content for unknown deal ${slug}`);
     if (DEAL[slug].cat !== c.id) throw new Error(`${slug}: content is in ${c.id}.mjs but the deal is in ${DEAL[slug].cat}`);
     CONTENT[slug] = prepareContent(slug, x);
+  }
+}
+// ---- expanded copy for each deal page (src/extra/<category>.mjs): plans, uses, compare, tips, verdict, faqs
+const EXTRA = {};
+for (const c of CATEGORIES) {
+  let mod = {};
+  try { mod = (await import(`./src/extra/${c.id}.mjs`)).default; } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e; }
+  for (const [slug, e] of Object.entries(mod)) {
+    if (REMOVED.has(slug)) continue;
+    if (!DEAL[slug]) throw new Error(`src/extra/${c.id}.mjs: copy for unknown deal ${slug}`);
+    if (DEAL[slug].cat !== c.id) throw new Error(`${slug}: extra copy is in ${c.id}.mjs but the deal is in ${DEAL[slug].cat}`);
+    EXTRA[slug] = e;
   }
 }
 // Inline link markers in content: [aff|text] (this deal's affiliate link), [deal:slug|text] and [cat:id|text].
@@ -164,6 +181,9 @@ const ul = (list, d, cls = 'list') => `<ul class="${cls}">${list.map((x) => `<li
 for (const d of DEALS) {
   const x = CONTENT[d.slug];
   const c = CAT[d.cat];
+  const e = EXTRA[d.slug] || {};
+  if (x) x.faqs = [...x.faqs, ...(e.faqs || []), ...(e.more || [])];
+  const reading = READING[d.slug] || [];
   if (!x) throw new Error(`No content written for ${d.slug} (src/content/${d.cat}.mjs)`);
   for (const k of ['about', 'steps', 'features', 'pros', 'cons', 'alternatives', 'details', 'fit', 'faqs', 'checked']) if (!x[k]) throw new Error(`${d.slug}: content is missing ${k}`);
   for (const [s] of x.alternatives) if (!DEAL[s] || s === d.slug) throw new Error(`${d.slug}: bad alternative ${s}`);
@@ -178,12 +198,21 @@ for (const d of DEALS) {
     [`What is ${n}?`, blocks(x.about, d)],
     [`How to grab the ${n} Black Friday deal`, ul(x.steps, d, 'steps').replace(/^<ul/, '<ol').replace(/ul>$/, 'ol>')],
     [`Best ${n} features`, `<ul class="list">${x.features.map(([a, b]) => `<li><strong>${links(a, d)}:</strong> ${links(b, d)}</li>`).join('')}</ul>`],
+    ...(e.deep || []).map(([h, ...p]) => [esc(h), blocks(p, d)]),
+    e.plans && [`${n} plans and what you get`, blocks(e.plans, d)],
+    e.uses && [`How people use ${n}`, `<ul class="list">${e.uses.map(([a, b]) => `<li><strong>${links(a, d)}:</strong> ${links(b, d)}</li>`).join('')}</ul>`],
     [`${n} pros and cons`, `<div class="pc"><div class="pro"><h3>Pros</h3>${ul(x.pros, d)}</div><div class="con"><h3>Cons</h3>${ul(x.cons, d)}</div></div>`],
     [`Best ${n} alternatives`, `<ul class="list">${x.alternatives.map(([s, t]) => `<li><a href="${dealUrl(DEAL[s])}">${esc(DEAL[s].name)}</a> (${esc(DEAL[s].discount)}): ${links(t, d)}</li>`).join('')}</ul>`],
+    e.compare && [`How ${n} compares with the alternatives`, blocks(e.compare, d)],
     [`${n} Black Friday 2026 deal details`, blocks(x.details, d)],
     [`Who ${n} is a good fit for`, ul(x.fit, d)],
+    e.skip && [`Who should look elsewhere`, ul(e.skip, d)],
+    e.setup && [`Getting started with ${n}`, blocks(e.setup, d)],
     x.check && ['Things to check first', ul(x.check, d)],
     x.refund && ['Refund policy and free trial', blocks(x.refund, d)],
+    e.tips && [`Tips to get more value from ${n}`, ul(e.tips, d)],
+    e.verdict && [`Our verdict on ${n}`, blocks(e.verdict, d)],
+    reading.length && [`Further reading on OnlineDecoded`, `<ul class="list">${reading.map(([p, t, why]) => `<li><a href="${SITE.parent}/${p}/">${esc(t)}</a>${why ? `: ${esc(why)}` : ''}</li>`).join('')}</ul>`],
     [`${n} Black Friday FAQ`, x.faqs.map(([q, a]) => `<h3 class="q">${links(q, d)}</h3>\n<p>${links(a, d)}</p>`).join('\n') + `\n<p class="note" style="margin-top:6px">${links(x.checked, d)}</p>`],
   ].filter(Boolean);
   const body = `<div class="crumbs"><a href="/">All deals</a> › <a href="/${c.id}/">${esc(c.name)}</a> › ${n}</div>
@@ -251,10 +280,21 @@ ${rows}</table></div>
 }
 
 // ---- home page
+// Homepage copy links: [cat:id|text], [deal:slug|text], [post:slug|text] (onlinedecoded.com post) and [/path/|text].
+const homeLinks = (t) => esc(t).replace(/\[(cat:[a-z0-9-]+|deal:[a-z0-9-]+|post:[a-z0-9-]*|\/[a-z0-9/-]*)\|([^\]]+)\]/g, (m, k, text) => {
+  if (k.startsWith('/')) return `<a href="${k}">${text}</a>`;
+  const [type, id] = k.split(':');
+  if (type === 'post') return `<a href="${SITE.parent}/${id ? id + '/' : ''}">${text}</a>`;
+  if (type === 'cat') { if (!CAT[id]) throw new Error('home: unknown category ' + id); return `<a href="/${id}/">${text}</a>`; }
+  if (!DEAL[id]) throw new Error('home: unknown deal ' + id); return `<a href="${dealUrl(DEAL[id])}">${text}</a>`;
+});
+const homeCards = (list) => list.map(([h, p]) => `        <div class="faq-item"><h3>${esc(h)}</h3><p>${homeLinks(p)}</p></div>`).join('\n');
+const stillActive = () => DEALS.filter((d) => d.end && d.end >= SITE.checked && (!d.start || d.start <= SITE.checked)).sort((a, b) => a.end.localeCompare(b.end));
 const HOME_FAQS = [
   ['Where can I find the best Black Friday deals for 2026?', `This directory lists ${DEALS.length} Black Friday 2026 deals on web hosting, VPNs, AI writing tools, SEO software, and WordPress plugins, including historical offers and current availability information. Each deal has its own page with recorded prices where available.`],
   ['When do the best Black Friday deals start in 2026?', 'Most software companies and hosting platforms start offering early Black Friday deals in mid-November 2026, running through Cyber Monday and Cyber Week.'],
   ['Do I need coupon codes for these Black Friday deals?', "Most deals listed here do not need a coupon code; the discount is shown on the provider's checkout page after you follow the deal link. Always confirm the final price and renewal rate before paying."],
+  ...HOME_FAQS_EXTRA,
 ];
 const label = (d) => CAT[d.cat].label;
 const top = TOP20.map((s) => DEAL[s]);
@@ -384,6 +424,57 @@ ${CATEGORIES.map((c) => `        <li><a class="nav-link" data-cat="${c.id}" href
 
     <section class="faq-section">
       <div class="wrap" style="max-width:860px;">
+        <h2>About These Black Friday Deals</h2>
+${homeCards(HOME_INTRO)}
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>Black Friday 2026 Deals by Category</h2>
+${CATEGORIES.map((c) => { const list = inCat(c.id); return `        <div class="faq-item"><h3><a href="/${c.id}/">${esc(c.title)}</a></h3><p>${homeLinks(HOME_CATEGORIES[c.id] || c.intro)} Popular picks: ${list.slice(0, 3).map((d) => `<a href="${dealUrl(d)}">${esc(d.name)}</a>`).join(', ')}. <a href="/${c.id}/">See all ${list.length} ${esc(c.name)} deals</a>.</p></div>`; }).join('\n')}
+      </div>
+    </section>
+
+    <section class="quick-section">
+      <div class="wrap" style="max-width:860px;">
+        <div class="quick-box">
+          <div class="quick-title"><span>📅 Key Black Friday 2026 Dates</span><span style="font-size: 12px; color: var(--muted); font-family: var(--font-mono);">Updated ${longDate(SITE.checked)}</span></div>
+          <table class="quick-table">
+            <thead><tr><th>Date</th><th>Event or offer</th></tr></thead>
+            <tbody>
+              <tr><td>${SITE.blackFriday}, 2026</td><td>Black Friday</td></tr>
+              <tr><td>${SITE.cyberMonday}, 2026</td><td>Cyber Monday</td></tr>
+${stillActive().map((d) => `              <tr><td>Until ${longDate(d.end)}</td><td><a href="${dealUrl(d)}">${esc(d.name)}</a>: ${esc(d.discount)}</td></tr>`).join('\n')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>How to Get the Most From a Black Friday Deal</h2>
+${homeCards(HOME_TIPS)}
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>How We Pick and Verify Deals</h2>
+${homeCards(HOME_TRUST)}
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>Black Friday Guides on OnlineDecoded</h2>
+${HOME_GUIDES.map(([p, t, why]) => `        <div class="faq-item"><h3><a href="${SITE.parent}/${p}/">${esc(t)}</a></h3><p>${esc(why)}</p></div>`).join('\n')}
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
         <h2>Black Friday Deals 2026: FAQ</h2>
 ${HOME_FAQS.map(([q, a]) => `        <div class="faq-item"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('\n')}
       </div>
@@ -498,5 +589,15 @@ Links to merchants on this site are affiliate links. OnlineDecoded may earn a co
 ## Sitemap
 ${SITE.url}/sitemap.xml
 `);
+
+// ---- word-count check: every deal page needs MIN_WORDS words inside <main>
+const thin = [];
+for (const d of DEALS) {
+  const html = readFileSync(join(OUT, d.cat, d.slug, 'index.html'), 'utf8');
+  const main = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [, html])[1];
+  const words = main.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+  if (words < MIN_WORDS) thin.push(`${dealUrl(d)} (${words} words)`);
+}
+if (thin.length) { console.error(`${thin.length} deal pages are under ${MIN_WORDS} words:\n  ` + thin.join('\n  ')); process.exit(1); }
 
 console.log(`Built ${DEALS.length} deal pages and ${CATEGORIES.length} category pages into dist/`);

@@ -414,6 +414,7 @@ footer .footer-cats a:hover { color: #fff; }
 }
 .faq-item h3 { font-size: 15px; color: #f1f5f9; margin-bottom: 6px; }
 .faq-item p { font-size: 14px; color: var(--muted); margin: 0; }
+.faq-item a { color: #a5b4fc; text-decoration: underline; }
 .internal-tags {
   display: flex;
   gap: 10px;

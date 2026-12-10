@@ -2078,4 +2078,92 @@ export default {
     ],
     checked: `Details checked on the WP Portfolio website on 27 Nov 2026.`,
   },
+  'zipwp-black-friday': {
+    about: [
+      `ZipWP is an AI website builder made by Brainstorm Force, the company behind the Astra theme, Spectra and Starter Templates. You describe your business in a few sentences, and ZipWP generates a complete WordPress website with pages, copy, images and a design built on Astra and Spectra. Unlike closed AI builders, the result is a normal WordPress site that you own and can export, edit in the block editor and host anywhere.`,
+      `ZipWP also provides temporary WordPress sites for building and testing, a dashboard for managing sites you have created, and a blueprint system for saving a site setup as a reusable starting point. Agencies use it to create client mockups in minutes, and freelancers use it to spin up demo sites for proposals. Paid plans raise the number of AI site generations, the number of sites you can keep and the storage available, and some include hosting for the finished site.`,
+    ],
+    steps: [
+      `Open the [aff|ZipWP Black Friday offer] from this page.`,
+      `Pick the eligible plan that matches the number of sites you need to build.`,
+      `Confirm the price and renewal terms before paying.`,
+    ],
+    features: [
+      [`AI site generation`, `A full WordPress site from a short business description.`],
+      [`Built on Astra and Spectra`, `Fast, editable sites using popular WordPress tools.`],
+      [`Blueprints`, `Save and reuse a site setup as a template.`],
+      [`Test sites`, `Temporary WordPress installs for building and demos.`],
+      [`Export anywhere`, `Move the finished site to any WordPress host.`],
+    ],
+    pros: [
+      `Real WordPress output with no lock-in`,
+      `Very fast way to create mockups and starter sites`,
+      `Uses tools many WordPress users already know`,
+    ],
+    cons: [
+      `AI copy and images still need editing`,
+      `Plan limits on generations and sites`,
+      `Less useful if you already build sites by hand quickly`,
+    ],
+    alternatives: [
+      [`astra-theme-black-friday`, `the theme ZipWP sites are built on`],
+      [`elementor-black-friday`, `a page builder with its own AI site tools`],
+      [`mixo-ai-black-friday`, `a hosted AI website builder`],
+    ],
+    details: [
+      `Up to 47% off eligible ZipWP plans.`,
+    ],
+    fit: [
+      `Agencies and freelancers creating client mockups`,
+      `Small business owners who want a WordPress site without starting from scratch`,
+    ],
+    faqs: [
+      [`Who makes ZipWP?`, `ZipWP is made by Brainstorm Force, the team behind Astra, Spectra and Starter Templates.`],
+    ],
+    checked: `Details checked on 2026-12-10.`,
+  },
+  'spectra-black-friday': {
+    about: [
+      `Spectra is a WordPress plugin that extends the block editor (Gutenberg) with advanced blocks, ready-made templates and design controls. It is made by Brainstorm Force, the team behind Astra, and grew out of the Ultimate Addons for Gutenberg plugin, which is used on more than a million sites. The free version adds blocks such as containers, info boxes, forms, tabs, sliders and a table of contents, and Spectra Pro adds dynamic content, a popup builder, a loop builder, login and registration forms and extra animations.`,
+      `Because Spectra builds on the native block editor instead of replacing it, pages stay lightweight and keep working if the plugin is changed later. Spectra loads only the CSS and scripts needed for the blocks used on each page, which helps Core Web Vitals. It works with any block theme and pairs naturally with Astra, and its template library includes full page designs and patterns that can be imported in one click.`,
+    ],
+    steps: [
+      `Open the [aff|Spectra Black Friday offer] from this page.`,
+      `Choose the Spectra plan that covers the number of sites you need.`,
+      `Confirm the price and renewal terms before paying.`,
+    ],
+    features: [
+      [`Advanced blocks`, `Containers, forms, sliders, tabs, info boxes and more.`],
+      [`Template library`, `Full page designs and patterns imported in one click.`],
+      [`Popup builder`, `Create popups with the block editor in Spectra Pro.`],
+      [`Dynamic content`, `Pull post data and custom fields into blocks.`],
+      [`Lightweight loading`, `Only the assets each page needs are loaded.`],
+    ],
+    pros: [
+      `Builds on the native block editor`,
+      `Fast, lightweight output`,
+      `Generous free version`,
+    ],
+    cons: [
+      `Some advanced features need Spectra Pro`,
+      `Less freeform design control than a visual page builder`,
+      `Best results come with a block theme such as Astra`,
+    ],
+    alternatives: [
+      [`astra-theme-black-friday`, `the theme Spectra is designed to pair with`],
+      [`elementor-black-friday`, `a visual page builder alternative`],
+      [`ultimate-addons-elementor-black-friday`, `the same team's add-on for Elementor users`],
+    ],
+    details: [
+      `Up to 44% off Spectra plans, applied automatically.`,
+    ],
+    fit: [
+      `Block editor users who want more design options without a page builder`,
+      `Astra users building fast landing pages and blogs`,
+    ],
+    faqs: [
+      [`Is Spectra free?`, `Spectra has a free version on WordPress.org. Spectra Pro adds features such as the popup builder, dynamic content and the loop builder.`],
+    ],
+    checked: `Details checked on 2026-12-10.`,
+  },
 };

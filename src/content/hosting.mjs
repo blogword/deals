@@ -1273,4 +1273,94 @@ export default {
     ],
     checked: `Details checked on the RackNerd website on 27 Nov 2026.`,
   },
+  'hostpapa-black-friday': {
+    about: [
+      `HostPapa is a Canadian web hosting company founded in 2006 that serves small businesses, bloggers and first-time site owners in many countries. Its main products are shared hosting, Optimized WordPress hosting, VPS hosting and domain registration, with a control panel built on cPanel and a one-click WordPress installer. HostPapa positions itself as a host for people who are not technical, so its plans bundle extras that beginners usually need, such as a free domain for the first year, free website migration, SSL certificates and a website builder.`,
+      `The Optimized WordPress plans add WordPress-specific tuning, automatic core updates and pre-installed caching on top of the shared platform, while the shared hosting plans cover HTML sites, small online stores and multiple WordPress installs. Support is available around the clock by phone, live chat and tickets, and HostPapa also offers one-on-one onboarding sessions to help new customers set up their first site. It runs data centres in North America and Europe and uses renewable energy credits for its hosting operations.`,
+    ],
+    steps: [
+      `Open the [aff|HostPapa Black Friday offer] from this page.`,
+      `Pick Shared Hosting or Optimized WordPress and select the 36-month term for the lowest monthly rate.`,
+      `Confirm the total charged today and the renewal price at checkout.`,
+    ],
+    features: [
+      [`Free domain`, `A domain name is included for the first year on eligible plans.`],
+      [`Free migration`, `HostPapa moves an existing site for you.`],
+      [`Optimized WordPress`, `WordPress-tuned plans with caching and automatic updates.`],
+      [`cPanel control panel`, `Familiar tools for email, files, databases and backups.`],
+      [`24/7 support`, `Phone, chat and ticket support plus onboarding sessions.`],
+    ],
+    pros: [
+      `Very low entry price on the 36-month term`,
+      `Beginner-friendly onboarding and support`,
+      `Free migration and free domain for the first year`,
+    ],
+    cons: [
+      `The lowest rate needs a 36-month prepayment`,
+      `Renewal rates are much higher than the first term`,
+      `Entry plans have resource limits for busy sites`,
+    ],
+    alternatives: [
+      [`bluehost-black-friday`, `another beginner-focused host with cheap long-term plans`],
+      [`hostinger-black-friday`, `low-cost shared and WordPress hosting with a custom panel`],
+      [`greengeeks-black-friday`, `an eco-friendly host with similar starter plans`],
+    ],
+    details: [
+      `HostPapa Shared Hosting and Optimized WordPress started at $1.25/mo on a 36-month term.`,
+    ],
+    fit: [
+      `First-time site owners who want a low upfront monthly rate`,
+      `Small businesses that value phone support and onboarding help`,
+      `Bloggers moving from free platforms who need free migration`,
+    ],
+    faqs: [
+      [`Is HostPapa good for WordPress?`, `Yes. HostPapa has Optimized WordPress plans with one-click installs, caching and automatic updates, and its shared plans also run WordPress well for small sites.`],
+    ],
+    checked: `Details checked on 2026-12-10.`,
+  },
+  'inmotion-hosting-black-friday': {
+    about: [
+      `InMotion Hosting is an independent US web host founded in 2001, with data centres on the US East and West Coasts and in Amsterdam. It covers the whole range from shared hosting to managed VPS, low-priced and bare metal dedicated servers and high-capacity storage servers, so a site can stay with the same company as it grows. All plans are managed from cPanel or InMotion's own Account Management Panel, and support is run in-house by US-based staff by phone, chat and tickets.`,
+      `The shared plans suit small business sites, blogs and first-time owners and include free SSL, email accounts and a one-click WordPress installer. Managed VPS plans add root access, dedicated resources and InMotion's Launch Assist service, while the dedicated range gives single-tenant hardware with full root control for developers, resellers and data-heavy workloads such as media libraries and large databases. InMotion also offers a 90-day money-back guarantee on most shared hosting plans, longer than most competitors.`,
+    ],
+    steps: [
+      `Open the [aff|InMotion Hosting Black Friday offer] from this page.`,
+      `Choose the product line: Shared Hosting, Managed VPS or one of the dedicated server ranges.`,
+      `Pick the billing term and confirm the first-term total and renewal price at checkout.`,
+    ],
+    features: [
+      [`Shared Hosting`, `Starter plans for small business sites, blogs and first-time owners.`],
+      [`Managed VPS`, `Dedicated resources and root access with managed support.`],
+      [`Bare Metal Dedicated`, `Single-tenant hardware with full root control.`],
+      [`High Capacity Servers`, `Large-storage dedicated servers for media and databases.`],
+      [`US-based support`, `In-house phone, chat and ticket support around the clock.`],
+    ],
+    pros: [
+      `One host from shared hosting to bare metal servers`,
+      `90-day money-back guarantee on most shared plans`,
+      `Strong in-house technical support`,
+    ],
+    cons: [
+      `Discount depth varies a lot between product lines`,
+      `Data centres limited to the US and Amsterdam`,
+      `Renewal pricing is higher than the promotional term`,
+    ],
+    alternatives: [
+      [`a2-hosting-black-friday`, `another independent host with shared, VPS and dedicated plans`],
+      [`scala-hosting-black-friday`, `managed VPS with its own control panel`],
+      [`siteground-black-friday`, `premium shared and WordPress hosting`],
+    ],
+    details: [
+      `Shared Hosting up to 75% off, Managed VPS up to 68% off, Bare Metal Dedicated up to 50% off, Low-Priced Dedicated up to 30% off and High Capacity Servers up to 16% off.`,
+    ],
+    fit: [
+      `Small businesses that may need to move up to a VPS or dedicated server later`,
+      `Agencies and resellers who want managed VPS with good support`,
+      `Developers who need bare metal hardware with root access`,
+    ],
+    faqs: [
+      [`Which InMotion product had the biggest Black Friday discount?`, `Shared Hosting had the deepest discount at up to 75% off, followed by Managed VPS at up to 68% off.`],
+    ],
+    checked: `Details checked on 2026-12-10.`,
+  },
 };

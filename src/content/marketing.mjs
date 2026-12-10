@@ -815,4 +815,49 @@ export default {
     ],
     checked: `Details checked on the Teachable website on 27 Nov 2026.`,
   },
+  'tailwind-black-friday': {
+    about: [
+      `Tailwind is a social media marketing tool built around Pinterest and Instagram. It launched in 2012 as a Pinterest scheduler and is an official Pinterest marketing partner. Today it combines a Pinterest scheduler with SmartSchedule timing, Tailwind Create for Pin designs, Ghostwriter AI for titles and descriptions, SmartPin for automatic Pin generation from URLs, Pinterest keyword research, analytics, a browser extension and Instagram and Facebook publishing.`,
+      `Among the [cat:marketing|marketing tools on this site], Tailwind stands out for bloggers who get meaningful traffic from Pinterest. In the OnlineDecoded Tailwind review, based on eight years of use, SmartSchedule suggested publishing times that matched hand-picked times about 95% of the time, Tailwind Create produced 12 on-brand Pin layouts from a single article, and bulk scheduling took roughly three to four minutes for 30 Pins. The main limits are network coverage (there is no TikTok, LinkedIn or X scheduling) and AI credits, which cap how much Ghostwriter and SmartPin you can use each month.`,
+    ],
+    steps: [
+      `Open the [aff|Tailwind Black Friday offer] from this page.`,
+      `Choose the Annual Bundle plan as a new subscriber.`,
+      `Confirm the first-year price and renewal terms before paying.`,
+    ],
+    features: [
+      [`Pinterest scheduler`, `Calendar-based scheduling to multiple boards with drag-and-drop rescheduling.`],
+      [`SmartSchedule`, `Suggested publishing times based on your audience engagement.`],
+      [`Tailwind Create`, `Automatic Pin designs in your brand colours and fonts.`],
+      [`Ghostwriter and SmartPin`, `AI-written Pin copy and automatic fresh Pins from a URL.`],
+      [`Instagram and Facebook publishing`, `Schedule posts, captions and hashtags beyond Pinterest.`],
+    ],
+    pros: [
+      `The most complete Pinterest workflow in one tool`,
+      `SmartSchedule removes guesswork about timing`,
+      `Batch design and scheduling saves hours each month`,
+    ],
+    cons: [
+      `Only Pinterest, Instagram and Facebook are supported`,
+      `AI features use monthly credits`,
+      `Hard to justify if Pinterest sends little traffic`,
+    ],
+    alternatives: [
+      [`canva-black-friday`, `design Pins and social graphics with a large template library`],
+      [`systeme-io-black-friday`, `an all-in-one marketing platform for funnels and email`],
+      [`social-snap-black-friday`, `social share buttons to make your own content easier to pin`],
+    ],
+    details: [
+      `Annual Bundle plan at 50% off the monthly rate, saving $269.88 in the first year, for new subscriptions only.`,
+    ],
+    fit: [
+      `Bloggers who get 10% or more of their traffic from Pinterest`,
+      `Food, DIY, travel and Etsy sellers with visual products`,
+      `Affiliate marketers who promote content through Pins`,
+    ],
+    faqs: [
+      [`Is Tailwind better than Pinterest's free scheduler?`, `Pinterest's native scheduler is free but basic. Tailwind adds SmartSchedule, design tools, AI copy, keyword research, analytics and bulk workflows, which matter if Pinterest is an important traffic source.`],
+    ],
+    checked: `Details checked on 2026-12-10. Product details draw on the OnlineDecoded Tailwind review.`,
+  },
 };

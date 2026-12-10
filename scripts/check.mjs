@@ -34,7 +34,7 @@ for (const d of DEALS) {
 for (const s of TOP20) if (!deal[s]) errors.push(`TOP20: unknown deal ${s}`);
 
 if (TOP20.length !== 20 || new Set(TOP20).size !== 20) errors.push('Expected 20 distinct featured products');
-if (DEALS.length !== 132) errors.push('Expected 132 retained product pages');
+if (DEALS.length !== 137) errors.push('Expected 137 retained product pages');
 for (const d of DEALS) {
   if (d.start && !/^\d{4}-\d{2}-\d{2}$/.test(d.start)) errors.push(`${d.slug}: invalid start`);
   if (d.end && !/^\d{4}-\d{2}-\d{2}$/.test(d.end)) errors.push(`${d.slug}: invalid end`);

@@ -2,6 +2,61 @@
 // Private affiliate-email URLs are deliberately not published.
 export const REMOVED = new Set(['pixpa-black-friday','expressvpn-black-friday']);
 export const OFFERS = {
+  "tailwind": {
+    "discount": "50% OFF Annual Bundle",
+    "start": "2026-11-18",
+    "end": "2026-11-30",
+    "price": "",
+    "base": "",
+    "coupon": "",
+    "terms": "Annual Bundle plan at 50% off the monthly rate, a saving of $269.88 in the first year. New subscriptions only; the offer is not shown to or available for existing paid accounts.",
+    "source": "User-supplied 2026 campaign information",
+    "status": ""
+  },
+  "hostpapa": {
+    "discount": "From $1.25/mo",
+    "start": "2026-11-07",
+    "end": "2026-12-14",
+    "price": "$1.25/mo",
+    "base": "",
+    "coupon": "",
+    "terms": "Shared Hosting and Optimized WordPress from $1.25/mo on a 36-month term. The sale was extended to December 14, 2026.",
+    "source": "User-supplied 2026 campaign information",
+    "status": ""
+  },
+  "inmotion-hosting": {
+    "discount": "Up to 75% OFF",
+    "start": "2026-11-09",
+    "end": "2026-12-17",
+    "price": "",
+    "base": "",
+    "coupon": "",
+    "terms": "Shared Hosting up to 75% off, Managed VPS up to 68% off, Bare Metal Dedicated Servers up to 50% off, Low-Priced Dedicated Servers up to 30% off and High Capacity Servers up to 16% off. Originally ending December 1, extended to December 17, 2026.",
+    "source": "User-supplied 2026 campaign information",
+    "status": ""
+  },
+  "zipwp": {
+    "discount": "Up to 47% OFF",
+    "start": "2026-11-16",
+    "end": "2026-12-07",
+    "price": "",
+    "base": "",
+    "coupon": "",
+    "terms": "Up to 47% off eligible ZipWP plans.",
+    "source": "User-supplied 2026 campaign information",
+    "status": ""
+  },
+  "spectra": {
+    "discount": "Up to 44% OFF",
+    "start": "2026-11-16",
+    "end": "2026-12-06",
+    "price": "",
+    "base": "",
+    "coupon": "",
+    "terms": "Up to 44% off Spectra plans; discount applied automatically, no coupon code needed.",
+    "source": "User-supplied 2026 campaign information",
+    "status": ""
+  },
   "interserver": {
     "discount": "$12 for 12 months",
     "start": "2026-11-14",
@@ -961,13 +1016,13 @@ export const OFFERS = {
   },
   "flyingpress": {
     "discount": "30% OFF first year",
-    "start": "",
+    "start": "2026-11-14",
     "end": "2026-12-02",
     "price": "",
     "base": "",
     "coupon": "",
-    "terms": "New customers after 14-day trial; automatic.",
-    "source": "2026 merchant or affiliate announcement",
+    "terms": "30% off the first year on any plan, applied after the 14-day free trial.",
+    "source": "User-supplied 2026 campaign information",
     "status": ""
   },
   "clickwhale": {
@@ -1224,14 +1279,14 @@ export const OFFERS = {
     "status": ""
   },
   "bluehost": {
-    "discount": "Up to 25% bundle savings",
-    "start": "",
-    "end": "2026-11-30",
-    "price": "",
+    "discount": "Up to 89% OFF",
+    "start": "2026-11-11",
+    "end": "2026-12-05",
+    "price": "$1.99/mo",
     "base": "",
     "coupon": "",
-    "terms": "15% one eligible product, 20% two, 25% three or more; new 12-month term billed upfront. Yoast SEO AI Plus from $3.99/mo (up to 89%).",
-    "source": "2026 merchant or affiliate announcement",
+    "terms": "Shared hosting from $1.99/mo and the Business plan at about $3.49/mo, both on a 36-month term. No coupon code needed.",
+    "source": "User-supplied 2026 campaign information",
     "status": ""
   },
   "hostgator": {
@@ -1346,6 +1401,8 @@ export const OFFERS = {
   }
 };
 export const AFFILIATES = {
+  "flyingpress": "https://onlinedecoded.com/go/flyingpress/",
+  "bluehost": "https://onlinedecoded.com/go/bluehost/",
   "interserver": "https://onlinedecoded.com/go/interserver/",
   "seo-powersuite": "https://onlinedecoded.com/go/seopowersuitediscount/",
   "themeisle": "https://onlinedecoded.com/go/themeisle/",
