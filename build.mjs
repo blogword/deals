@@ -120,7 +120,7 @@ const TRUST = [
 <h2>Corrections</h2><p>Readers and merchants can report inaccurate information through our <a href="/contact/">contact page</a>. We review the evidence and update records when appropriate.</p>
 <p>Read more <a href="/about/">about OnlineDecoded BFCM Deals</a>.</p>` }
 ];
-const trustNav = () => `<nav class="footer-cats" aria-label="About and policies">${TRUST.map(t=>`<a href="${t.path}">${esc(t.label)}</a>`).join('')}</nav>`;
+const trustNav = () => `<nav class="footer-cats" aria-label="About and policies">${TRUST.map(t=>`<a href="${t.path}">${esc(t.label)}</a>`).join(' ')}</nav>`;
 function page({ path, title, description, body, jsonld, active, updated }) {
   const url = SITE.url + path;
   return `<!DOCTYPE html>
@@ -468,7 +468,7 @@ ${homeCards(HOME_TRUST)}
 
     <section class="faq-section">
       <div class="wrap" style="max-width:860px;">
-        <h2>Black Friday Guides on OnlineDecoded</h2>
+        <h2>Buying Guides on OnlineDecoded</h2>
 ${HOME_GUIDES.map(([p, t, why]) => `        <div class="faq-item"><h3><a href="${SITE.parent}/${p}/">${esc(t)}</a></h3><p>${esc(why)}</p></div>`).join('\n')}
       </div>
     </section>

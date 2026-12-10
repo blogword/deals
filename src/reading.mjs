@@ -247,8 +247,8 @@ const GUIDES = {
   'ai-tools': ['best-ai-writing-tools', 'best-paraphrasing-tools', 'how-to-write-blog-post', 'best-free-grammarly-alternatives', 'best-free-plagiarism-checker-tools', 'how-to-avoid-plagiarism-on-your-blog', 'beat-writers-block'],
   'seo-tools': ['best-black-friday-seo-tools-deals', 'complete-seo-guide', 'how-to-find-profitable-keywords', 'on-page-seo-techniques', 'how-to-build-quality-backlinks', 'free-backlinks-checker-tools', 'increase-domain-authority-of-a-website'],
   'design': ['best-website-builders', 'free-stock-image-websites', 'how-to-build-an-online-store', 'free-blogging-tools', 'best-blogging-platforms', 'how-to-sell-photos-online-and-make-money'],
-  'vpn-security': ['best-black-friday-vpn-deals', 'nordvpn-review', 'surfshark-black-friday-discount', 'protect-your-wordpress-site'],
-  'utilities': ['best-black-friday-deals-for-bloggers', 'free-blogging-tools', 'how-to-organize-ideas-and-save-time', 'appsumo-black-friday-deals', 'how-to-start-a-blog-and-make-money'],
+  'vpn-security': ['best-black-friday-vpn-deals', 'nordvpn-review', 'surfshark-black-friday-discount', 'protect-your-wordpress-site', 'free-blogging-tools'],
+  'utilities': ['best-black-friday-deals-for-bloggers', 'free-blogging-tools', 'how-to-organize-ideas-and-save-time', 'appsumo-black-friday-deals', 'how-to-start-a-blog-and-make-money', 'best-blogging-platforms', 'beat-writers-block'],
 };
 Object.assign(POSTS, {
   'best-woocommerce-hosting-providers': 'Best WooCommerce hosting providers',
@@ -258,13 +258,18 @@ Object.assign(POSTS, {
   'best-blogging-platforms': 'Best blogging platforms',
 });
 
+// Main-site Black Friday posts (product discount guides and deal roundups) target the same searches as the
+// pages on this site, so deal pages never link to them: those links would send readers to a duplicate of the
+// page they are on and tell Google the main-site post is the better answer for the same query.
+const isDealPost = (slug) => /black-friday|cyber-monday/.test(slug);
+
 const PER_PAGE = 4;
 export const READING = {};
 const counter = {};
 for (const d of DEALS) {
   const id = d.slug.replace(/-black-friday$/, '');
-  const picks = [...(SPECIFIC[id] || [])].slice(0, PER_PAGE);
-  const guides = GUIDES[d.cat] || [];
+  const picks = (SPECIFIC[id] || []).filter((p) => !isDealPost(p)).slice(0, PER_PAGE);
+  const guides = (GUIDES[d.cat] || []).filter((p) => !isDealPost(p));
   let k = counter[d.cat] = (counter[d.cat] ?? -1) + 1;
   for (let n = 0; picks.length < PER_PAGE && n < guides.length; n++) {
     const g = guides[(k + n) % guides.length];

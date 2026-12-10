@@ -295,6 +295,7 @@ export default {
       `Save keywords to lists and export them for writers.`,
       `Check SERPChecker before choosing a keyword.`,
       `Choose annual billing for the best price.`,
+      `Track a handful of target keywords in SERPWatcher so you can see whether new posts are gaining ground.`,
     ],
     verdict: [
       `KWFinder is one of the easiest keyword tools to use, and the Mangools suite covers what most bloggers need. It is a good step up from free tools.`,
