@@ -181,7 +181,7 @@ for (const d of DEALS) {
   const x = CONTENT[d.slug];
   const c = CAT[d.cat];
   const e = EXTRA[d.slug] || {};
-  if (x && e.faqs) x.faqs = [...x.faqs, ...e.faqs];
+  if (x) x.faqs = [...x.faqs, ...(e.faqs || []), ...(e.more || [])];
   const reading = READING[d.slug] || [];
   if (!x) throw new Error(`No content written for ${d.slug} (src/content/${d.cat}.mjs)`);
   for (const k of ['about', 'steps', 'features', 'pros', 'cons', 'alternatives', 'details', 'fit', 'faqs', 'checked']) if (!x[k]) throw new Error(`${d.slug}: content is missing ${k}`);
@@ -197,6 +197,7 @@ for (const d of DEALS) {
     [`What is ${n}?`, blocks(x.about, d)],
     [`How to grab the ${n} Black Friday deal`, ul(x.steps, d, 'steps').replace(/^<ul/, '<ol').replace(/ul>$/, 'ol>')],
     [`Best ${n} features`, `<ul class="list">${x.features.map(([a, b]) => `<li><strong>${links(a, d)}:</strong> ${links(b, d)}</li>`).join('')}</ul>`],
+    ...(e.deep || []).map(([h, ...p]) => [esc(h), blocks(p, d)]),
     e.plans && [`${n} plans and what you get`, blocks(e.plans, d)],
     e.uses && [`How people use ${n}`, `<ul class="list">${e.uses.map(([a, b]) => `<li><strong>${links(a, d)}:</strong> ${links(b, d)}</li>`).join('')}</ul>`],
     [`${n} pros and cons`, `<div class="pc"><div class="pro"><h3>Pros</h3>${ul(x.pros, d)}</div><div class="con"><h3>Cons</h3>${ul(x.cons, d)}</div></div>`],
@@ -204,6 +205,8 @@ for (const d of DEALS) {
     e.compare && [`How ${n} compares with the alternatives`, blocks(e.compare, d)],
     [`${n} Black Friday 2026 deal details`, blocks(x.details, d)],
     [`Who ${n} is a good fit for`, ul(x.fit, d)],
+    e.skip && [`Who should look elsewhere`, ul(e.skip, d)],
+    e.setup && [`Getting started with ${n}`, blocks(e.setup, d)],
     x.check && ['Things to check first', ul(x.check, d)],
     x.refund && ['Refund policy and free trial', blocks(x.refund, d)],
     e.tips && [`Tips to get more value from ${n}`, ul(e.tips, d)],
