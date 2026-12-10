@@ -9,8 +9,8 @@ export const SITE = {
   parent: 'https://onlinedecoded.com',
   icon: 'https://onlinedecoded.com/wp-content/uploads/2026/08/cropped-favicon.png',
   // Dates shown on the site. Change them when the deals are re-checked.
-  checked: '2026-12-09',   // category pages, homepage table, sitemap, llms.txt
-  updated: '2026-12-09',   // deal pages
+  checked: '2026-12-10',   // category pages, homepage table, sitemap, llms.txt
+  updated: '2026-12-10',   // deal pages
   blackFriday: 'November 27',
   cyberMonday: 'November 30',
 };

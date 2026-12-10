@@ -7,6 +7,7 @@ import { SITE, CATEGORIES, DEALS, TOP20 } from './src/registry.mjs';
 import { REMOVED, statusOf } from './src/offers.mjs';
 import { prepareContent } from './src/content-record.mjs';
 import { READING } from './src/reading.mjs';
+import { HOME_INTRO, HOME_CATEGORIES, HOME_TIPS, HOME_TRUST, HOME_GUIDES, HOME_FAQS_EXTRA } from './src/home-content.mjs';
 
 // Deal pages must carry at least this many words of body text (checked after the build).
 const MIN_WORDS = Number(process.env.MIN_WORDS ?? 1200);
@@ -279,10 +280,21 @@ ${rows}</table></div>
 }
 
 // ---- home page
+// Homepage copy links: [cat:id|text], [deal:slug|text], [post:slug|text] (onlinedecoded.com post) and [/path/|text].
+const homeLinks = (t) => esc(t).replace(/\[(cat:[a-z0-9-]+|deal:[a-z0-9-]+|post:[a-z0-9-]*|\/[a-z0-9/-]*)\|([^\]]+)\]/g, (m, k, text) => {
+  if (k.startsWith('/')) return `<a href="${k}">${text}</a>`;
+  const [type, id] = k.split(':');
+  if (type === 'post') return `<a href="${SITE.parent}/${id ? id + '/' : ''}">${text}</a>`;
+  if (type === 'cat') { if (!CAT[id]) throw new Error('home: unknown category ' + id); return `<a href="/${id}/">${text}</a>`; }
+  if (!DEAL[id]) throw new Error('home: unknown deal ' + id); return `<a href="${dealUrl(DEAL[id])}">${text}</a>`;
+});
+const homeCards = (list) => list.map(([h, p]) => `        <div class="faq-item"><h3>${esc(h)}</h3><p>${homeLinks(p)}</p></div>`).join('\n');
+const stillActive = () => DEALS.filter((d) => d.end && d.end >= SITE.checked && (!d.start || d.start <= SITE.checked)).sort((a, b) => a.end.localeCompare(b.end));
 const HOME_FAQS = [
   ['Where can I find the best Black Friday deals for 2026?', `This directory lists ${DEALS.length} Black Friday 2026 deals on web hosting, VPNs, AI writing tools, SEO software, and WordPress plugins, including historical offers and current availability information. Each deal has its own page with recorded prices where available.`],
   ['When do the best Black Friday deals start in 2026?', 'Most software companies and hosting platforms start offering early Black Friday deals in mid-November 2026, running through Cyber Monday and Cyber Week.'],
   ['Do I need coupon codes for these Black Friday deals?', "Most deals listed here do not need a coupon code; the discount is shown on the provider's checkout page after you follow the deal link. Always confirm the final price and renewal rate before paying."],
+  ...HOME_FAQS_EXTRA,
 ];
 const label = (d) => CAT[d.cat].label;
 const top = TOP20.map((s) => DEAL[s]);
@@ -409,6 +421,57 @@ ${CATEGORIES.map((c) => `        <li><a class="nav-link" data-cat="${c.id}" href
         <p id="noDeals" hidden style="color:var(--muted); text-align:center; padding:30px 0;">No deals match your search. Try another keyword or category.</p>
       </div>
     </main>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>About These Black Friday Deals</h2>
+${homeCards(HOME_INTRO)}
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>Black Friday 2026 Deals by Category</h2>
+${CATEGORIES.map((c) => { const list = inCat(c.id); return `        <div class="faq-item"><h3><a href="/${c.id}/">${esc(c.title)}</a></h3><p>${homeLinks(HOME_CATEGORIES[c.id] || c.intro)} Popular picks: ${list.slice(0, 3).map((d) => `<a href="${dealUrl(d)}">${esc(d.name)}</a>`).join(', ')}. <a href="/${c.id}/">See all ${list.length} ${esc(c.name)} deals</a>.</p></div>`; }).join('\n')}
+      </div>
+    </section>
+
+    <section class="quick-section">
+      <div class="wrap" style="max-width:860px;">
+        <div class="quick-box">
+          <div class="quick-title"><span>📅 Key Black Friday 2026 Dates</span><span style="font-size: 12px; color: var(--muted); font-family: var(--font-mono);">Updated ${longDate(SITE.checked)}</span></div>
+          <table class="quick-table">
+            <thead><tr><th>Date</th><th>Event or offer</th></tr></thead>
+            <tbody>
+              <tr><td>${SITE.blackFriday}, 2026</td><td>Black Friday</td></tr>
+              <tr><td>${SITE.cyberMonday}, 2026</td><td>Cyber Monday</td></tr>
+${stillActive().map((d) => `              <tr><td>Until ${longDate(d.end)}</td><td><a href="${dealUrl(d)}">${esc(d.name)}</a>: ${esc(d.discount)}</td></tr>`).join('\n')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>How to Get the Most From a Black Friday Deal</h2>
+${homeCards(HOME_TIPS)}
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>How We Pick and Verify Deals</h2>
+${homeCards(HOME_TRUST)}
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="wrap" style="max-width:860px;">
+        <h2>Black Friday Guides on OnlineDecoded</h2>
+${HOME_GUIDES.map(([p, t, why]) => `        <div class="faq-item"><h3><a href="${SITE.parent}/${p}/">${esc(t)}</a></h3><p>${esc(why)}</p></div>`).join('\n')}
+      </div>
+    </section>
 
     <section class="faq-section">
       <div class="wrap" style="max-width:860px;">
