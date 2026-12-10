@@ -24,8 +24,13 @@ export default {
     verdict: [
       `AppSumo is worth checking every Black Friday if you run a blog, agency or small business on a tight budget. The best deals replace real monthly subscriptions, and the 60-day refund window makes it low risk, as long as you buy tools you actually need rather than deals that just look cheap.`,
     ],
-    skip: [`Teams that need guaranteed long-term support and enterprise contracts`, `Buyers who prefer the newest features and full product roadmaps`],
-    setup: [`Create an AppSumo account, browse by category and read each deal's terms and recent questions. After purchase, redeem the code from your AppSumo account on the vendor's website, which links the lifetime plan to your account with that vendor. Keep a list of what you bought and the refund deadline for each.`],
+    skip: [
+      `Teams that need guaranteed long-term support and enterprise contracts`,
+      `Buyers who prefer the newest features and full product roadmaps`,
+    ],
+    setup: [
+      `Create an AppSumo account, browse by category and read each deal's terms and recent questions. After purchase, redeem the code from your AppSumo account on the vendor's website, which links the lifetime plan to your account with that vendor. Keep a list of what you bought and the refund deadline for each.`,
+    ],
     faqs: [
       [`What is an AppSumo lifetime deal?`, `It is a one-time payment for permanent access to a specific software plan, usually with set limits, instead of a monthly subscription.`],
       [`What is AppSumo's refund policy?`, `Most purchases can be refunded within 60 days, which gives time to test the product properly.`],
@@ -55,8 +60,13 @@ export default {
     verdict: [
       `Stellar is a strong choice when data recovery matters, especially if you also need to repair damaged media or Outlook files. The free scan means you only pay when you know your files can be saved.`,
     ],
-    skip: [`People with a physically damaged drive, which needs a lab service instead of software`, `Users who already have full backups and only need a restore`],
-    setup: [`Install Stellar on a different drive from the one that lost data, choose the file types you want and select the location to scan. Run a quick scan first, then a deep scan if files are missing. Preview the results, activate your licence and save the files you need to a separate drive.`],
+    skip: [
+      `People with a physically damaged drive, which needs a lab service instead of software`,
+      `Users who already have full backups and only need a restore`,
+    ],
+    setup: [
+      `Install Stellar on a different drive from the one that lost data, choose the file types you want and select the location to scan. Run a quick scan first, then a deep scan if files are missing. Preview the results, activate your licence and save the files you need to a separate drive.`,
+    ],
     faqs: [
       [`Can Stellar recover files from a formatted drive?`, `Yes, in most cases, as long as the drive has not been heavily used since it was formatted.`],
       [`Does Stellar work on Mac?`, `Yes. Stellar sells Windows and Mac editions of its data recovery software.`],
@@ -64,6 +74,9 @@ export default {
     ],
   },
   'movavi-black-friday': {
+    deep: [
+      [`Movavi's AI tools`, `Recent versions of Movavi Video Editor add AI features that save time on common fixes. Background removal cuts a person out of a clip without a green screen, noise removal cleans up fan hum and room echo, and auto-subtitles generate captions you can edit and style. Motion tracking lets a title or sticker follow a moving object.`],
+    ],
     plans: [
       `Movavi sells several products. Movavi Video Editor is the main app, a beginner-friendly editor with a timeline, transitions, titles and AI tools. Video Suite bundles the editor with a screen recorder, video converter and other utilities. Movavi also sells a stand-alone Screen Recorder, Video Converter, Photo Editor and Picverse, and offers business licences for teams.`,
       `Most products are sold as annual subscriptions, with lifetime licences available for some apps. Subscriptions include updates and access to the Movavi effects store, where extra packs of titles, transitions and stickers can be bought. Movavi apps run on Windows and macOS, and the free trial adds a watermark to exported videos.`,
@@ -87,21 +100,26 @@ export default {
     verdict: [
       `Movavi is one of the best video editors for beginners and bloggers who want good results without a long learning curve. The bundles are good value during sales, especially Video Suite for tutorial creators.`,
     ],
-    skip: [`Professional editors who need advanced colour grading and multicam workflows`, `Linux users, since Movavi supports only Windows and macOS`],
-    setup: [`Download the trial, then activate your licence key in the app after purchase to remove the watermark. Create a project, import clips, music and images, and drag them onto the timeline. Apply AI tools such as noise removal, add titles, then export with the preset for the platform you publish on.`],
+    skip: [
+      `Professional editors who need advanced colour grading and multicam workflows`,
+      `Linux users, since Movavi supports only Windows and macOS`,
+    ],
+    setup: [
+      `Download the trial, then activate your licence key in the app after purchase to remove the watermark. Create a project, import clips, music and images, and drag them onto the timeline. Apply AI tools such as noise removal, add titles, then export with the preset for the platform you publish on.`,
+    ],
     faqs: [
       [`Does Movavi add a watermark?`, `Only in the free trial. Paid licences export videos without a watermark.`],
       [`Is Movavi Video Editor good for beginners?`, `Yes. It is designed for beginners and has guided tools and a simple timeline.`],
       [`Does Movavi work on Mac?`, `Yes. Movavi has Windows and macOS versions of its main apps.`],
-    ],
-    deep: [
-      [`Movavi's AI tools`, `Recent versions of Movavi Video Editor add AI features that save time on common fixes. Background removal cuts a person out of a clip without a green screen, noise removal cleans up fan hum and room echo, and auto-subtitles generate captions you can edit and style. Motion tracking lets a title or sticker follow a moving object.`],
     ],
     more: [
       [`Can Movavi record my screen?`, `Yes. Movavi Screen Recorder is sold on its own and is included in the Video Suite bundle.`],
     ],
   },
   'pcloud-black-friday': {
+    deep: [
+      [`pCloud Drive and file versioning`, `pCloud Drive appears as an extra disk on your computer, but files stay in the cloud until you open them, so a laptop with a small SSD can work with terabytes of files. You can mark folders as available offline when you need them on the road. File versioning keeps earlier versions of changed files for a set number of days depending on your plan, which protects against accidental edits and ransomware.`],
+    ],
     plans: [
       `pCloud offers individual plans with 500 GB, 2 TB and 10 TB of storage, a Family plan where storage is shared by up to five people, and pCloud Business for teams. Each plan is available monthly, annually or as a lifetime licence, and lifetime plans are what pCloud is best known for: you pay once and keep the storage for the life of the account holder or 99 years, whichever is shorter.`,
       `pCloud Encryption is a separate add-on that creates a zero-knowledge encrypted folder, where files are encrypted on your device before upload. All plans include file versioning, a trash that keeps deleted files for a set period, link sharing, automatic photo upload from phones, and pCloud Drive, a virtual drive that shows your cloud files on your computer without using local disk space.`,
@@ -124,21 +142,26 @@ export default {
     verdict: [
       `pCloud is the best option if you want large cloud storage without another monthly bill. Lifetime plans bought during Black Friday can pay for themselves within a few years compared with subscriptions.`,
     ],
-    skip: [`Teams deeply tied to Google Workspace or Microsoft 365 collaboration`, `People who need real-time document co-editing inside the storage service`],
-    setup: [`Create your account and choose the US or EU storage region. Install pCloud Drive on your computer and the mobile app on your phone, then turn on automatic photo upload. Move large folders into pCloud Drive to free local space, and set up pCloud Encryption if you bought it.`],
+    skip: [
+      `Teams deeply tied to Google Workspace or Microsoft 365 collaboration`,
+      `People who need real-time document co-editing inside the storage service`,
+    ],
+    setup: [
+      `Create your account and choose the US or EU storage region. Install pCloud Drive on your computer and the mobile app on your phone, then turn on automatic photo upload. Move large folders into pCloud Drive to free local space, and set up pCloud Encryption if you bought it.`,
+    ],
     faqs: [
       [`Is pCloud lifetime really lifetime?`, `Lifetime plans last for the life of the account holder or 99 years, whichever is shorter, with no recurring fee.`],
       [`Is pCloud encrypted?`, `Files are encrypted in transit and at rest. pCloud Encryption adds client-side, zero-knowledge encryption for a protected folder.`],
       [`Where is pCloud based?`, `pCloud is based in Switzerland and offers data centres in the US and the EU.`],
-    ],
-    deep: [
-      [`pCloud Drive and file versioning`, `pCloud Drive appears as an extra disk on your computer, but files stay in the cloud until you open them, so a laptop with a small SSD can work with terabytes of files. You can mark folders as available offline when you need them on the road. File versioning keeps earlier versions of changed files for a set number of days depending on your plan, which protects against accidental edits and ransomware.`],
     ],
     more: [
       [`Can I share pCloud storage with my family?`, `Yes. The Family plan lets up to five people share one storage pool, each with a private account.`],
     ],
   },
   'pdfelement-black-friday': {
+    deep: [
+      [`PDFelement AI and forms`, `The built-in AI assistant can summarise a long PDF, explain complex passages, translate text, proofread and rewrite sections, and answer questions about a document's content. This is especially useful for research papers, contracts and reports where you need the key points quickly.`, `PDFelement can also detect form fields in a flat PDF and turn them into fillable fields automatically, then collect the data from completed forms into a spreadsheet. Combined with e-signatures and password protection, this covers most of the document work a small business or freelancer does each week.`],
+    ],
     plans: [
       `PDFelement is made by Wondershare and sold as individual, team and education licences. Individual buyers can choose an annual subscription or a perpetual licence, and the subscription usually includes Wondershare's cloud storage and document AI features. Versions are available for Windows, macOS, iOS and Android, and some plans cover several platforms under one licence.`,
       `The full version edits text and images directly in PDFs, converts PDFs to and from Word, Excel, PowerPoint and images, runs OCR to make scanned documents editable and searchable, creates and fills forms, adds e-signatures, redacts sensitive information and compresses large files. The AI assistant can summarise, translate and answer questions about a document.`,
@@ -164,15 +187,17 @@ export default {
     verdict: [
       `PDFelement is a capable, affordable PDF editor for freelancers, students and small businesses. It covers nearly everything most people use Acrobat for, at a lower price, and the AI tools are a useful extra.`,
     ],
-    skip: [`Organisations standardised on Adobe Acrobat workflows`, `People who only need to read and sign the odd PDF, where free tools suffice`],
-    setup: [`Download PDFelement, sign in with your Wondershare ID and activate the licence. Open a PDF, click Edit to change text or images, or use Convert to export to Word. For scans, run OCR first. Save signature images and form templates for documents you handle often.`],
+    skip: [
+      `Organisations standardised on Adobe Acrobat workflows`,
+      `People who only need to read and sign the odd PDF, where free tools suffice`,
+    ],
+    setup: [
+      `Download PDFelement, sign in with your Wondershare ID and activate the licence. Open a PDF, click Edit to change text or images, or use Convert to export to Word. For scans, run OCR first. Save signature images and form templates for documents you handle often.`,
+    ],
     faqs: [
       [`Is PDFelement a good Adobe Acrobat alternative?`, `Yes. It handles editing, conversion, OCR, forms and signatures for less money than Acrobat.`],
       [`Does PDFelement have OCR?`, `Yes. OCR is included in the full version to make scanned documents searchable and editable.`],
       [`Can I buy PDFelement once?`, `Yes. Perpetual licences are available alongside annual subscriptions.`],
-    ],
-    deep: [
-      [`PDFelement AI and forms`, `The built-in AI assistant can summarise a long PDF, explain complex passages, translate text, proofread and rewrite sections, and answer questions about a document's content. This is especially useful for research papers, contracts and reports where you need the key points quickly.`, `PDFelement can also detect form fields in a flat PDF and turn them into fillable fields automatically, then collect the data from completed forms into a spreadsheet. Combined with e-signatures and password protection, this covers most of the document work a small business or freelancer does each week.`],
     ],
     more: [
       [`Does PDFelement have an AI assistant?`, `Yes. It can summarise, translate, proofread and answer questions about the PDF you have open.`],
@@ -180,6 +205,9 @@ export default {
     ],
   },
   'easeus-black-friday': {
+    deep: [
+      [`How EaseUS recovery works`, `When you delete a file, the operating system usually marks its space as free without erasing the data. EaseUS Data Recovery Wizard scans the drive's file system for those entries and then runs a deeper sector-by-sector scan to find files by their signatures. That is why recovery works best when you stop using the drive quickly: new data can overwrite the space the deleted file still occupies. SSDs with TRIM enabled can erase deleted data quickly, so recovery chances are lower on SSDs than on hard drives and memory cards.`],
+    ],
     plans: [
       `EaseUS makes a family of Windows and Mac utilities. Data Recovery Wizard has a free version for small recoveries and paid Pro and Technician editions. Todo Backup creates file, system and disk backups, Partition Master resizes and manages disk partitions, and Todo PCTrans moves programs and files to a new PC. Each product is sold as a monthly, annual or lifetime licence.`,
       `Bundles combine several tools at a lower price, and Black Friday deals usually apply to lifetime licences and bundles. Technician editions add commercial use and multiple-machine licences for IT support staff.`,
@@ -202,21 +230,26 @@ export default {
     verdict: [
       `EaseUS is one of the easiest ways to recover lost files and manage disks on Windows and Mac. The lifetime bundles offered during Black Friday are good value for anyone who maintains their own PCs.`,
     ],
-    skip: [`People needing recovery from physically failing drives, which need a lab`, `Linux users, since EaseUS focuses on Windows and macOS`],
-    setup: [`Install the EaseUS tool you bought, enter the licence code and pick the drive or task. For recovery, run a scan, filter results by file type and preview before saving to another drive. For backup, choose what to protect, pick a destination and set a schedule.`],
+    skip: [
+      `People needing recovery from physically failing drives, which need a lab`,
+      `Linux users, since EaseUS focuses on Windows and macOS`,
+    ],
+    setup: [
+      `Install the EaseUS tool you bought, enter the licence code and pick the drive or task. For recovery, run a scan, filter results by file type and preview before saving to another drive. For backup, choose what to protect, pick a destination and set a schedule.`,
+    ],
     faqs: [
       [`Is EaseUS Data Recovery free?`, `There is a free version that recovers a limited amount of data. Paid editions remove the limit.`],
       [`Can EaseUS clone a hard drive to an SSD?`, `Yes. Todo Backup and Partition Master can clone a drive to an SSD.`],
       [`Does EaseUS work on Mac?`, `Data Recovery Wizard and some other tools have Mac versions.`],
-    ],
-    deep: [
-      [`How EaseUS recovery works`, `When you delete a file, the operating system usually marks its space as free without erasing the data. EaseUS Data Recovery Wizard scans the drive's file system for those entries and then runs a deeper sector-by-sector scan to find files by their signatures. That is why recovery works best when you stop using the drive quickly: new data can overwrite the space the deleted file still occupies. SSDs with TRIM enabled can erase deleted data quickly, so recovery chances are lower on SSDs than on hard drives and memory cards.`],
     ],
     more: [
       [`Can EaseUS recover files from an SD card?`, `Yes. Data Recovery Wizard scans SD cards, USB drives and external hard drives as well as internal disks.`],
     ],
   },
   'awario-black-friday': {
+    deep: [
+      [`How Awario finds mentions`, `Awario crawls billions of web pages every day in addition to pulling posts from social networks, so it catches mentions on small blogs and forums that social-only tools miss. Each topic is defined by keywords, and Boolean search on higher plans lets you combine terms, exclude noise and target exact phrases, which matters for brand names that are also common words.`, `Mentions are scored for sentiment and reach, and the dashboard charts volume over time, top sources, languages and locations. Reports can be scheduled and shared, and on Enterprise they can carry your own branding for clients. Historical data is limited compared with expensive enterprise suites, so Awario works best for ongoing monitoring from the day you set it up rather than deep research into past years.`],
+    ],
     plans: [
       `Awario sells three plans: Starter, Pro and Enterprise. Each plan sets the number of topics you can track, the number of mentions collected each month and how many users can share the account. Starter suits a single brand, Pro adds more topics, mentions and Boolean search, and Enterprise is aimed at agencies with white-label reports and API access. Annual billing costs less than monthly.`,
       `All plans collect mentions from social networks, news sites, blogs, forums and the wider web in real time, and include sentiment analysis, alerts and reports. Awario Leads, which finds people asking for products like yours, is available on higher plans.`,
@@ -239,15 +272,17 @@ export default {
     verdict: [
       `Awario gives small businesses and agencies real-time brand monitoring at a reasonable price. It is especially useful for finding leads and link opportunities that other tools miss.`,
     ],
-    skip: [`Large enterprises that need deep historical data across years`, `Users who only need Google Alerts-level email notifications`],
-    setup: [`Create a topic for your brand with name variations and keywords to exclude, then add topics for competitors. Choose languages and countries, set alert frequency and wait for mentions to collect. Review sentiment and filter by source to decide where to engage.`],
+    skip: [
+      `Large enterprises that need deep historical data across years`,
+      `Users who only need Google Alerts-level email notifications`,
+    ],
+    setup: [
+      `Create a topic for your brand with name variations and keywords to exclude, then add topics for competitors. Choose languages and countries, set alert frequency and wait for mentions to collect. Review sentiment and filter by source to decide where to engage.`,
+    ],
     faqs: [
       [`What does Awario monitor?`, `Social networks, news, blogs, forums and the wider web.`],
       [`Does Awario have a free trial?`, `Awario has offered a free trial so you can test topics before paying.`],
       [`What is Awario Leads?`, `A feature that finds posts from people looking for products or services like yours.`],
-    ],
-    deep: [
-      [`How Awario finds mentions`, `Awario crawls billions of web pages every day in addition to pulling posts from social networks, so it catches mentions on small blogs and forums that social-only tools miss. Each topic is defined by keywords, and Boolean search on higher plans lets you combine terms, exclude noise and target exact phrases, which matters for brand names that are also common words.`, `Mentions are scored for sentiment and reach, and the dashboard charts volume over time, top sources, languages and locations. Reports can be scheduled and shared, and on Enterprise they can carry your own branding for clients. Historical data is limited compared with expensive enterprise suites, so Awario works best for ongoing monitoring from the day you set it up rather than deep research into past years.`],
     ],
     more: [
       [`Can Awario track competitors?`, `Yes. Add each competitor as a separate topic and compare mention volume, reach and sentiment side by side.`],
@@ -256,6 +291,9 @@ export default {
     ],
   },
   'debutify-black-friday': {
+    deep: [
+      [`Why built-in features matter on Shopify`, `Every Shopify app adds its own scripts to your store, and a store running ten or more apps can become noticeably slower, which hurts conversion and search rankings. Apps also add monthly fees that grow as you install more. Debutify moves common conversion features into the theme itself, so they load with the page and do not carry a separate subscription.`, `The trade-off is that you rely on one vendor for many features. Keep the apps that do something Debutify cannot, such as reviews from a specific platform or subscriptions, and use the theme's built-in options for the rest.`],
+    ],
     plans: [
       `Debutify sells premium Shopify themes for a one-time payment per store. Each of its 30 themes is a real store you can visit, and every theme includes more than 140 built-in features such as upsells, cart drawers, trust badges and sticky add-to-cart buttons, which normally need separate paid apps.`,
       `Because these features are built into the theme, store owners can remove several monthly apps, which cuts costs and helps page speed. Debutify also offers extra support and resources for merchants, and licences cover one store, so agencies running several stores need several licences.`,
@@ -278,15 +316,17 @@ export default {
     verdict: [
       `Debutify is good value for Shopify merchants who want a polished store and fewer app subscriptions. The one-time price makes it easy to recover the cost through app savings alone.`,
     ],
-    skip: [`WordPress, WooCommerce or other non-Shopify stores`, `Merchants who already have a custom-built theme they are happy with`],
-    setup: [`After purchase, upload the theme to your Shopify store under Online Store, Themes. Duplicate your current theme first, then preview Debutify and turn on the features you need in the theme editor. Remove apps that Debutify now replaces and test checkout on mobile and desktop.`],
+    skip: [
+      `WordPress, WooCommerce or other non-Shopify stores`,
+      `Merchants who already have a custom-built theme they are happy with`,
+    ],
+    setup: [
+      `After purchase, upload the theme to your Shopify store under Online Store, Themes. Duplicate your current theme first, then preview Debutify and turn on the features you need in the theme editor. Remove apps that Debutify now replaces and test checkout on mobile and desktop.`,
+    ],
     faqs: [
       [`Is Debutify a one-time payment?`, `Yes. Debutify themes are sold for a one-time payment per store.`],
       [`Does Debutify work with WordPress?`, `No. Debutify themes are made only for Shopify.`],
       [`How many features does Debutify include?`, `Each theme includes more than 140 built-in features.`],
-    ],
-    deep: [
-      [`Why built-in features matter on Shopify`, `Every Shopify app adds its own scripts to your store, and a store running ten or more apps can become noticeably slower, which hurts conversion and search rankings. Apps also add monthly fees that grow as you install more. Debutify moves common conversion features into the theme itself, so they load with the page and do not carry a separate subscription.`, `The trade-off is that you rely on one vendor for many features. Keep the apps that do something Debutify cannot, such as reviews from a specific platform or subscriptions, and use the theme's built-in options for the rest.`],
     ],
     more: [
       [`Will Debutify slow down my Shopify store?`, `Built-in features usually load faster than the same features from separate apps, because they do not add extra third-party scripts. Remove the apps you replace to see the benefit.`],
@@ -294,6 +334,9 @@ export default {
     ],
   },
   'mindmanager-black-friday': {
+    deep: [
+      [`MindManager for bloggers and content teams`, `A single map can hold your whole content plan: a central topic for the site, branches for each category, and sub-topics for individual articles with notes, target keywords and links to drafts. Adding due dates and owners turns that map into an editorial calendar that can be viewed as a timeline or Gantt chart. Because the map can be exported to Word or PowerPoint, the same plan can be shared with writers and clients who do not use MindManager.`],
+    ],
     plans: [
       `MindManager is sold to individuals and businesses. MindManager Essentials is a browser-based version for basic mapping, while MindManager Professional includes the full desktop apps for Windows and Mac plus the web app. Enterprise plans add admin controls, single sign-on and collaboration tools for larger teams. Subscriptions are annual, and perpetual licences have been offered for some desktop versions.`,
       `Beyond mind maps, MindManager creates flowcharts, org charts, timelines, Kanban boards, concept maps and Gantt charts. Topics can hold notes, attachments, links, task information and priorities, and maps can be shared, co-edited and exported to Word, PowerPoint and other formats.`,
@@ -316,15 +359,17 @@ export default {
     verdict: [
       `MindManager is one of the most capable mind-mapping and planning tools available. It suits professionals and teams who plan complex projects, and Black Friday is a good time to lock in the annual price.`,
     ],
-    skip: [`Casual users who only need a simple free mind map`, `Teams that already plan everything inside another project tool`],
-    setup: [`Install MindManager, sign in and open a template. Add a central topic, then branch out with sub-topics using the Enter and Insert keys. Add notes, links and task data, switch views between map, timeline and Gantt, and share the file with collaborators.`],
+    skip: [
+      `Casual users who only need a simple free mind map`,
+      `Teams that already plan everything inside another project tool`,
+    ],
+    setup: [
+      `Install MindManager, sign in and open a template. Add a central topic, then branch out with sub-topics using the Enter and Insert keys. Add notes, links and task data, switch views between map, timeline and Gantt, and share the file with collaborators.`,
+    ],
     faqs: [
       [`Does MindManager work on Mac?`, `Yes. MindManager has Windows and Mac desktop apps and a web version.`],
       [`Can MindManager create Gantt charts?`, `Yes. Topics with task data can be shown on a Gantt chart.`],
       [`Does MindManager integrate with Microsoft 365?`, `Yes. It links with Teams, SharePoint, OneDrive and Office apps.`],
-    ],
-    deep: [
-      [`MindManager for bloggers and content teams`, `A single map can hold your whole content plan: a central topic for the site, branches for each category, and sub-topics for individual articles with notes, target keywords and links to drafts. Adding due dates and owners turns that map into an editorial calendar that can be viewed as a timeline or Gantt chart. Because the map can be exported to Word or PowerPoint, the same plan can be shared with writers and clients who do not use MindManager.`],
     ],
     more: [
       [`Is there a free version of MindManager?`, `MindManager offers a free trial of the full product rather than a permanent free plan.`],
@@ -354,8 +399,13 @@ export default {
     verdict: [
       `Parallels Desktop is the easiest and fastest way to run Windows apps on a Mac. If your work depends on even one Windows-only program, it is worth the subscription.`,
     ],
-    skip: [`Windows PC users, since Parallels Desktop is for Macs`, `Gamers who need anti-cheat titles that do not run in virtual machines`],
-    setup: [`Install Parallels Desktop, open the Installation Assistant and choose to download Windows 11. Sign in or activate your licence, adjust CPU and memory in the configuration, then install the Windows apps you need. Enable Coherence mode to use them alongside your Mac apps.`],
+    skip: [
+      `Windows PC users, since Parallels Desktop is for Macs`,
+      `Gamers who need anti-cheat titles that do not run in virtual machines`,
+    ],
+    setup: [
+      `Install Parallels Desktop, open the Installation Assistant and choose to download Windows 11. Sign in or activate your licence, adjust CPU and memory in the configuration, then install the Windows apps you need. Enable Coherence mode to use them alongside your Mac apps.`,
+    ],
     faqs: [
       [`Does Parallels work on Apple silicon Macs?`, `Yes. It runs Windows 11 for Arm on M-series Macs, which can run most Windows apps.`],
       [`Do I need a Windows licence for Parallels?`, `Yes. You need a valid Windows licence to activate Windows inside Parallels.`],
@@ -367,6 +417,9 @@ export default {
     ],
   },
   'systools-black-friday': {
+    deep: [
+      [`Planning an email migration with SysTools`, `A migration goes most smoothly when you inventory mailboxes first, decide whether to move everything or only recent mail, and run a small pilot with one or two accounts. SysTools migration tools support date filters, folder selection and incremental runs, so you can move older mail first and then sync recent messages on the cut-over day.`, `Converters keep folder structure, attachments and metadata such as sender, date and read status. After migrating, spot-check folders with the most mail and confirm calendars and contacts came across if those were included, since some formats store them separately from messages.`],
+    ],
     plans: [
       `SysTools makes a large catalogue of data utilities rather than one product. Its tools cover email migration between Outlook, Gmail, Microsoft 365, Lotus Notes and other platforms, conversion between formats such as PST, MBOX, EML and NSF, data recovery for drives and email files, and cloud backup tools for Microsoft 365 and Google Workspace.`,
       `Most tools offer free demo versions that process a limited number of items, so you can check results before buying. Licences are usually priced by edition, such as personal, business or enterprise, or by number of users or mailboxes, and bundle toolkits combine related tools for IT teams.`,
@@ -392,15 +445,17 @@ export default {
     verdict: [
       `SysTools is a practical choice for IT teams and individuals who need to migrate, convert or recover email data. The free demos make it easy to check a tool works before paying.`,
     ],
-    skip: [`People who only need to recover deleted photos or documents, where a general recovery tool is simpler`, `Mac-only users, as many SysTools products are Windows software`],
-    setup: [`Download the demo of the tool you need, install it on Windows and load the source files or connect the source account. Preview the items it finds, then activate the full licence and run the export, migration or repair to your chosen destination.`],
+    skip: [
+      `People who only need to recover deleted photos or documents, where a general recovery tool is simpler`,
+      `Mac-only users, as many SysTools products are Windows software`,
+    ],
+    setup: [
+      `Download the demo of the tool you need, install it on Windows and load the source files or connect the source account. Preview the items it finds, then activate the full licence and run the export, migration or repair to your chosen destination.`,
+    ],
     faqs: [
       [`Does SysTools have free versions?`, `Most tools have free demo versions that process limited items.`],
       [`Can SysTools convert PST to MBOX?`, `Yes. SysTools has converters for PST, MBOX, EML and many other formats.`],
       [`Is SysTools for businesses or individuals?`, `Both. Many tools have personal and business editions.`],
-    ],
-    deep: [
-      [`Planning an email migration with SysTools`, `A migration goes most smoothly when you inventory mailboxes first, decide whether to move everything or only recent mail, and run a small pilot with one or two accounts. SysTools migration tools support date filters, folder selection and incremental runs, so you can move older mail first and then sync recent messages on the cut-over day.`, `Converters keep folder structure, attachments and metadata such as sender, date and read status. After migrating, spot-check folders with the most mail and confirm calendars and contacts came across if those were included, since some formats store them separately from messages.`],
     ],
     more: [
       [`Can SysTools move email from Gmail to Microsoft 365?`, `Yes. SysTools sells migration tools that move mailboxes between Google Workspace, Gmail, Microsoft 365 and Exchange.`],
