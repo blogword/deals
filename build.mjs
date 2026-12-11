@@ -121,6 +121,38 @@ const TRUST = [
 <p>Read more <a href="/about/">about OnlineDecoded BFCM Deals</a>.</p>` }
 ];
 const trustNav = () => `<nav class="footer-cats" aria-label="About and policies">${TRUST.map(t=>`<a href="${t.path}">${esc(t.label)}</a>`).join(' ')}</nav>`;
+// ---- subscribe box and newsletter popup, shared by the home page and every other page
+const SUBSCRIBE = `    <section class="newsletter-section">
+      <div class="wrap">
+        <div class="newsletter-box">
+          <h2>Never Miss the Best Black Friday Deals</h2>
+          <p>Get instant alerts when top flash sales and exclusive creator discounts drop during Cyber Week.</p>
+          <form class="newsletter-form" action="https://app.kit.com/forms/1750248/subscriptions" method="POST">
+            <input type="hidden" name="form_id" value="1750248">
+            <input type="hidden" name="tags" value="bfcm-deals-website">
+            <input type="email" name="email_address" placeholder="Enter your email address" required>
+            <button type="submit" class="btn-submit">Subscribe Free →</button>
+          </form>
+        </div>
+      </div>
+    </section>`;
+const POPUP = `  <div class="popup-overlay" id="popupOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="popup-box">
+      <button class="popup-close" id="popupClose" aria-label="Close popup">✕</button>
+      <div class="popup-badge">🔥 Limited Time Black Friday</div>
+      <h3 id="popupTitle">Get Flash Deal Alerts</h3>
+      <p class="popup-desc">Subscribe to get verified Black Friday discount drops and price alerts for bloggers and creators straight to your inbox.</p>
+      <form class="popup-form" action="https://app.kit.com/forms/1750248/subscriptions" method="POST">
+        <input type="hidden" name="form_id" value="1750248">
+        <input type="hidden" name="tags" value="bfcm-deals-popup">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email_address" placeholder="Your Email Address" required>
+        <button type="submit" class="btn-popup-submit">Yes, Send Me Exclusive Deals →</button>
+      </form>
+      <p class="popup-note">No spam. 100% privacy. Unsubscribe anytime.</p>
+    </div>
+  </div>`;
+const SUBSCRIBE_ASSETS = () => `<link rel="stylesheet" href="${asset('/assets/subscribe.css')}">\n<script src="${asset('/assets/popup.js')}" defer></script>`;
 function page({ path, title, description, body, jsonld, active, updated }) {
   const url = SITE.url + path;
   return `<!DOCTYPE html>
@@ -145,6 +177,7 @@ function page({ path, title, description, body, jsonld, active, updated }) {
 ${FONTS}
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${asset('/assets/app.css')}">
+${SUBSCRIBE_ASSETS()}
 ${ld(jsonld)}
 </head>
 <body>
@@ -154,6 +187,8 @@ ${ld(jsonld)}
 <main class="wrap">
 ${body}
 </main>
+${SUBSCRIBE}
+${POPUP}
 <footer><div class="wrap">
 ${trustNav()}
 <p>Affiliate disclosure: some links on this page are affiliate links. If you buy through them, OnlineDecoded may earn a commission at no extra cost to you.</p>
@@ -362,6 +397,7 @@ write('index.html', `<!DOCTYPE html>
   <link rel="stylesheet" href="${asset('/assets/home.css')}">
   ${ld(homeJsonld)}
   <script src="${asset('/assets/home.js')}" defer></script>
+  ${SUBSCRIBE_ASSETS()}
 </head>
 <body>
 
@@ -480,38 +516,11 @@ ${HOME_FAQS.map(([q, a]) => `        <div class="faq-item"><h3>${esc(q)}</h3><p>
       </div>
     </section>
 
-    <section class="newsletter-section">
-      <div class="wrap">
-        <div class="newsletter-box">
-          <h2>Never Miss the Best Black Friday Deals</h2>
-          <p>Get instant alerts when top flash sales and exclusive creator discounts drop during Cyber Week.</p>
-          <form class="newsletter-form" action="https://app.kit.com/forms/1750248/subscriptions" method="POST">
-            <input type="hidden" name="form_id" value="1750248">
-            <input type="hidden" name="tags" value="bfcm-deals-website">
-            <input type="email" name="email_address" placeholder="Enter your email address" required>
-            <button type="submit" class="btn-submit">Subscribe Free →</button>
-          </form>
-        </div>
-      </div>
-    </section>
+${SUBSCRIBE}
+
   </div>
 
-  <div class="popup-overlay" id="popupOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
-    <div class="popup-box">
-      <button class="popup-close" id="popupClose" aria-label="Close popup">✕</button>
-      <div class="popup-badge">🔥 Limited Time Black Friday</div>
-      <h3 id="popupTitle">Get Flash Deal Alerts</h3>
-      <p class="popup-desc">Subscribe to get verified Black Friday discount drops and price alerts for bloggers and creators straight to your inbox.</p>
-      <form class="popup-form" action="https://app.kit.com/forms/1750248/subscriptions" method="POST">
-        <input type="hidden" name="form_id" value="1750248">
-        <input type="hidden" name="tags" value="bfcm-deals-popup">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email_address" placeholder="Your Email Address" required>
-        <button type="submit" class="btn-popup-submit">Yes, Send Me Exclusive Deals →</button>
-      </form>
-      <p style="font-size: 11px; color: var(--muted); margin-top: 12px; font-family: var(--font-mono);">No spam. 100% privacy. Unsubscribe anytime.</p>
-    </div>
-  </div>
+${POPUP}
 
   <footer>
     <div class="wrap">
