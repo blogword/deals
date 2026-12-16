@@ -52,7 +52,10 @@ for (const d of DEALS) {
 }
 for (const s of TOP20) if (!DEAL[s]) throw new Error(`TOP20: unknown deal ${s}`);
 const inCat = (id) => DEALS.filter((d) => d.cat === id);
-const dealUrl = (d) => `/${d.cat}/${d.slug}/`;
+// Deals covered by a full onlinedecoded.com post (d.post) link there and get no page of their own here.
+const dealUrl = (d) => d.post ? `${SITE.parent}/${d.post}/` : `/${d.cat}/${d.slug}/`;
+const absUrl = (d) => d.post ? dealUrl(d) : SITE.url + dealUrl(d);
+const OWN = DEALS.filter((d) => !d.post);
 const status = d => statusOf(d, SITE.checked);
 const dates = d => d.start && d.end ? `${longDate(d.start)} – ${longDate(d.end)}` : d.start ? `From ${longDate(d.start)}; end not specified` : d.end ? `Through ${longDate(d.end)}; start not specified` : 'Dates not specified';
 const offerSummary = d => [d.discount, d.price && `Recorded price: ${d.price}`, d.base && `Regular: ${d.base}`, d.coupon && `Coupon: ${d.coupon}`, (d.start || d.end) && dates(d), status(d)].filter(Boolean).join(' · ');
@@ -213,7 +216,7 @@ for (const t of TRUST) {
 // ---- deal pages
 const blocks = (list, d) => list.map((p) => (/^<(table|ul|ol|div|h3)[ >]/.test(p) ? links(p, d) : `<p>${links(p, d)}</p>`)).join('\n');
 const ul = (list, d, cls = 'list') => `<ul class="${cls}">${list.map((x) => `<li>${links(x, d)}</li>`).join('')}</ul>`;
-for (const d of DEALS) {
+for (const d of OWN) {
   const x = CONTENT[d.slug];
   const c = CAT[d.cat];
   const e = EXTRA[d.slug] || {};
@@ -309,7 +312,7 @@ ${rows}</table></div>
     path, title: c.title, description, body, active: c.id, updated: SITE.checked,
     jsonld: { '@context': 'https://schema.org', '@graph': [
       crumbsLd([['Home', '/'], [c.name, path]]),
-      { '@type': 'CollectionPage', url: SITE.url + path, name: c.title, description, dateModified: SITE.checked, mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${d.name} Black Friday Deal`, url: SITE.url + dealUrl(d) })) } },
+      { '@type': 'CollectionPage', url: SITE.url + path, name: c.title, description, dateModified: SITE.checked, mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${d.name} Black Friday Deal`, url: absUrl(d) })) } },
     ] },
   }));
 }
@@ -335,7 +338,7 @@ const label = (d) => CAT[d.cat].label;
 const top = TOP20.map((s) => DEAL[s]);
 const homeJsonld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, description: 'Comprehensive list of the best Black Friday and Cyber Monday 2026 tech, software, hosting, and VPN deals.', publisher: { '@type': 'Organization', name: 'OnlineDecoded', url: SITE.parent } },
-  { '@type': 'ItemList', name: 'Best Black Friday Deals 2026 - Top Picks', numberOfItems: top.length, itemListElement: top.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${d.name} Black Friday Deal`, url: SITE.url + dealUrl(d) })) },
+  { '@type': 'ItemList', name: 'Best Black Friday Deals 2026 - Top Picks', numberOfItems: top.length, itemListElement: top.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${d.name} Black Friday Deal`, url: absUrl(d) })) },
   { '@type': 'FAQPage', mainEntity: HOME_FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ] };
 const quickRow = (d, i) => `
@@ -567,10 +570,15 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${[url('/', SITE.checked, 'daily', '1.0'),
   ...CATEGORIES.map((c) => url(`/${c.id}/`, SITE.checked, 'daily', '0.8')),
   ...TRUST.map(t => url(t.path, SITE.updated, 'monthly', '0.5')),
-  ...DEALS.map((d) => url(dealUrl(d), SITE.updated, 'weekly', '0.6'))].join('\n')}
+  ...OWN.map((d) => url(dealUrl(d), SITE.updated, 'weekly', '0.6'))].join('\n')}
 </urlset>
 `);
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml`);
+// 301s for deal pages replaced by a main-site post, with and without the trailing slash.
+write('_redirects', DEALS.filter((d) => d.post).flatMap((d) => {
+  const from = `/${d.cat}/${d.slug}`;
+  return [`${from}/ ${dealUrl(d)} 301`, `${from} ${dealUrl(d)} 301`];
+}).join('\n') + '\n');
+write('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml`);
 write('llms.txt', `# ${SITE.name}
 
 > A directory of Black Friday and Cyber Monday 2026 offers on web hosting, WordPress plugins, marketing, AI writing, SEO, design, VPN and utility software, run by OnlineDecoded.com. Each deal page explains the product, recorded offer terms from merchant and other available sources (records updated ${longDate(SITE.checked)}), plan prices, refund policy, alternatives and an FAQ. Campaign status and known dates are recorded separately. Offers marked unconfirmed should be checked with the merchant.
@@ -587,7 +595,7 @@ ${CATEGORIES.map((c) => `
 ### ${c.name} (${inCat(c.id).length} deals)
 ${c.llms} Category page: ${SITE.url}/${c.id}/
 
-${inCat(c.id).map((d) => `- [${d.name}](${SITE.url}${dealUrl(d)}): ${d.discount}`).join('\n')}
+${inCat(c.id).map((d) => `- [${d.name}](${absUrl(d)}): ${d.discount}`).join('\n')}
 `).join('')}
 ## About and Policies
 ${TRUST.map(t=>`- [${t.label}](${SITE.url}${t.path})`).join('\n')}
@@ -601,7 +609,7 @@ ${SITE.url}/sitemap.xml
 
 // ---- word-count check: every deal page needs MIN_WORDS words inside <main>
 const thin = [];
-for (const d of DEALS) {
+for (const d of OWN) {
   const html = readFileSync(join(OUT, d.cat, d.slug, 'index.html'), 'utf8');
   const main = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [, html])[1];
   const words = main.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
@@ -609,4 +617,4 @@ for (const d of DEALS) {
 }
 if (thin.length) { console.error(`${thin.length} deal pages are under ${MIN_WORDS} words:\n  ` + thin.join('\n  ')); process.exit(1); }
 
-console.log(`Built ${DEALS.length} deal pages and ${CATEGORIES.length} category pages into dist/`);
+console.log(`Built ${OWN.length} deal pages and ${CATEGORIES.length} category pages into dist/`);

@@ -214,4 +214,41 @@ const BASE_DEALS = [
   { slug: "systools-black-friday", name: "SysTools", cat: "utilities", discount: "Up to 66% OFF + Extra 15%", price: "", base: "", aff: "https://shop.systoolsgroup.com/affiliate.php?ACCOUNT=SYSTOOBY&AFFILIATE=108881&PATH=https%3A%2F%2Fwww.systoolsgroup.com%2Fproducts.html%3F%3FAFFILIATE%3D108881", desc: "SysTools sells data recovery, backup, migration, forensics and security software, including email and cloud migration tools." },
 ];
 
-export const DEALS = BASE_DEALS.filter(d => !REMOVED.has(d.slug)).map(applyOffer);
+// Deals that onlinedecoded.com already covers in a full post: slug -> main-site post slug.
+// They stay listed on the homepage and category pages, but every link points to the main-site post,
+// no page is built for them here, and src/static/_redirects sends their old URLs there with a 301.
+export const ON_MAIN = {
+  'surfshark-black-friday': 'surfshark-black-friday-discount',
+  'writesonic-black-friday': 'writesonic-black-friday-discount',
+  'article-forge-black-friday': 'article-forge-black-friday-discount',
+  'quillbot-black-friday': 'quillbot-black-friday-discount',
+  'seo-powersuite-black-friday': 'seo-powersuite-black-friday-discount-coupon',
+  'squarespace-black-friday': 'squarespace-black-friday-discount',
+  'smugmug-black-friday': 'smugmug-black-friday-discount',
+  'wpforms-black-friday': 'wpforms-black-friday-discount',
+  'thrive-themes-black-friday': 'thrive-themes-black-friday-discount',
+  'oceanwp-black-friday': 'oceanwp-black-friday-discount',
+  'astra-theme-black-friday': 'astra-theme-black-friday-discount',
+  'elegant-themes-black-friday': 'elegant-themes-black-friday-discount',
+  'wp-rocket-black-friday': 'wp-rocket-black-friday-discount',
+  'generatepress-black-friday': 'generatepress-black-friday-discount',
+  'clickfunnels-black-friday': 'clickfunnels-black-friday-discount',
+  'pabbly-black-friday': 'pabbly-black-friday-discount',
+  'getresponse-black-friday': 'getresponse-black-friday-discount',
+  'convertkit-black-friday': 'convertkit-black-friday-discount',
+  'systeme-io-black-friday': 'systeme-black-friday-discount',
+  'passion-io-black-friday': 'passion-black-friday-discount',
+  'wpx-hosting-black-friday': 'wpx-hosting-black-friday-discount',
+  'hostarmada-black-friday': 'hostarmada-black-friday-discount',
+  'interserver-black-friday': 'interserver-black-friday-discount',
+  'contabo-black-friday': 'contabo-black-friday-discount',
+  'kinsta-black-friday': 'kinsta-black-friday-discount',
+  'wp-engine-black-friday': 'wpengine-black-friday-discount',
+  'appsumo-black-friday': 'appsumo-black-friday-deals',
+  'movavi-black-friday': 'movavi-black-friday-discount',
+  'easeus-black-friday': 'easeus-black-friday-discount',
+  'debutify-black-friday': 'debutify-black-friday-discount',
+};
+
+export const DEALS = BASE_DEALS.filter(d => !REMOVED.has(d.slug)).map(applyOffer)
+  .map(d => ON_MAIN[d.slug] ? { ...d, post: ON_MAIN[d.slug] } : d);

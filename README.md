@@ -28,6 +28,10 @@ Generated pages: `/` (homepage), `/<category>/` (8 category pages), `/<category>
 `/about/`, `/contact/`, `/editorial-policy/`, `/404.html`, `/sitemap.xml`, `/robots.txt` and `/llms.txt`. Category pages, "similar deals" links, counts,
 structured data and the sitemap all come from `src/registry.mjs`, so a change there updates every page that shows it.
 
+Deals listed in `ON_MAIN` (`src/registry.mjs`) are already covered by a full post on onlinedecoded.com. They stay in
+the homepage and category listings, but their links point to that post, no page is built for them, they are left out of
+the sitemap, and the build writes `dist/_redirects` with a 301 from each old `/<category>/<slug>/` URL to the post.
+
 ## Deploy on Cloudflare (Worker with static assets)
 
 The site runs as the Cloudflare Worker **`blackfriday`**, configured by `wrangler.jsonc`: the files in `dist/`
