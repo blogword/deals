@@ -123,7 +123,7 @@ const TRUST = [
 <h2>Corrections</h2><p>Readers and merchants can report inaccurate information through our <a href="/contact/">contact page</a>. We review the evidence and update records when appropriate.</p>
 <p>Read more <a href="/about/">about OnlineDecoded BFCM Deals</a>.</p>` }
 ];
-const trustNav = () => `<nav class="footer-cats" aria-label="About and policies">${TRUST.map(t=>`<a href="${t.path}">${esc(t.label)}</a>`).join(' ')}</nav>`;
+const trustNav = () => `<nav class="footer-cats" aria-label="About and policies">${TRUST.map(t=>`<a href="${t.path}">${esc(t.label)}</a>`).join(' ')}</nav><nav class="footer-cats" aria-label="OnlineDecoded sites"><a href="https://deals.onlinedecoded.com/">Deals &amp; Coupons</a> <a href="https://tools.onlinedecoded.com/">Free Tools</a></nav>`;
 // ---- subscribe box and newsletter popup, shared by the home page and every other page
 const SUBSCRIBE = `    <section class="newsletter-section">
       <div class="wrap">
