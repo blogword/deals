@@ -15,13 +15,17 @@
   function resultCard(d) {
     const card = el('article','deal-card');
     const top = el('div','deal-card-top');
-    top.append(el('span','deal-category-tag',d.label),el('span','deal-badge',d.discount));
+    let mark;
+    if (d.logo) { mark = el('span','logo logo-img'); const img = el('img'); img.src = d.logo; img.alt = d.name + ' logo'; img.width = 46; img.height = 46; mark.append(img); }
+    else { mark = el('span','logo',d.mark); mark.style.setProperty('--h', d.hue); mark.setAttribute('aria-hidden','true'); }
     const h = el('h3'); const link = el('a','',d.name); link.href=d.href; h.append(link);
+    const id = el('div'); id.append(h, el('span','deal-category-tag',d.label));
+    top.append(mark, id, el('span','deal-badge',d.discount));
     const footer = el('div','deal-card-footer');
     const claim=el('a','btn-claim','Claim Deal →'); claim.href=d.aff; claim.target='_blank'; claim.rel='nofollow sponsored noopener';
     const more=el('a','btn-details','Check Full Details'); more.href=d.href;
     footer.append(claim,more);
-    card.append(top,h,el('p','',d.desc),el('p','',d.summary),footer);
+    card.append(top,el('p','',d.desc),el('p','',d.summary),footer);
     return card;
   }
   function applyFilters() {

@@ -1,8 +1,8 @@
 /* 404 page styles */
-:root { --bg:#090a0f; --card:#11131a; --border:#1e2230; --primary:#6366f1; --primary-hover:#4f46e5; --text:#f8fafc; --muted:#94a3b8; }
+:root { --bg:#f6f8fa; --card:#ffffff; --border:#e3e7ec; --primary:#157347; --primary-hover:#0f5132; --text:#1b2430; --muted:#5c6773; }
 * { box-sizing: border-box; }
 body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
-       background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans', system-ui, sans-serif; }
+       background:var(--bg); color:var(--text); font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
 main { max-width:520px; text-align:center; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:40px 28px; }
 h1 { font-size:2rem; font-weight:800; margin:0 0 12px; }
 p { color:var(--muted); line-height:1.6; margin:0 0 24px; }

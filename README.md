@@ -19,6 +19,8 @@ src/assets/home.js        Homepage search, newsletter popup, redirects for old #
 src/assets/404.css        404 page styles
 src/static/_headers       Security headers (CSP) and caching
 src/static/og-image.png   Social sharing image
+src/static/img/logos/      Product logos, one per deal: <deal slug without -black-friday>.<png|svg|ico|webp|avif>.
+                          Deals without a file show a coloured letter mark. Shown on the homepage, search and category pages.
 src/worker.js             Worker entry point: hands every request to the static assets
 wrangler.jsonc            Cloudflare Worker config (name "blackfriday", assets from dist/)
 scripts/check.mjs         Verifies every deal has complete copy and every internal link resolves

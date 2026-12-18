@@ -14,8 +14,17 @@ const MIN_WORDS = Number(process.env.MIN_WORDS ?? 1200);
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
+// Product logos: src/static/img/logos/<deal slug without -black-friday>.<ext>, served at /img/logos/.
+// A deal without a logo file gets a coloured letter mark instead.
+const LOGOS = Object.fromEntries(readdirSync(join(SRC, 'static', 'img', 'logos')).map((f) => [f.replace(/\.[^.]+$/, ''), f]));
+const logoSrc = (d) => { const f = LOGOS[d.slug.replace(/-black-friday$/, '')]; return f ? `/img/logos/${f}` : ''; };
+const logoHue = (d) => [...d.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 0);
+const logoText = (d) => d.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase();
 const OUT = join(ROOT, 'dist');
 
+const logo = (d) => logoSrc(d)
+  ? `<span class="logo logo-img"><img src="${logoSrc(d)}" alt="${esc(d.name)} logo" width="46" height="46" loading="lazy"></span>`
+  : `<span class="logo" style="--h:${logoHue(d)}" aria-hidden="true">${esc(logoText(d))}</span>`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const write = (rel, content) => { const p = join(OUT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, content); };
 const ld = (j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`;
@@ -102,7 +111,6 @@ const plain = (html) => html.replace(/\[(?:aff|deal:[a-z0-9-]+|cat:[a-z0-9-]+)\|
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'");
 
 // ---- layout for category and deal pages
-const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>`;
 const TRUST = [
   { path:'/about/', label:'About', title:'About OnlineDecoded BFCM Deals', description:'Learn who publishes OnlineDecoded BFCM Deals and how the directory helps readers compare software and hosting offers.', body:`<h1>About OnlineDecoded BFCM Deals</h1>
 <p>OnlineDecoded BFCM Deals is a deal guide from OnlineDecoded, operated by Umapathy Sekar, covering hosting, WordPress, SEO, AI, marketing, design and other digital tools.</p>
@@ -123,7 +131,7 @@ const TRUST = [
 <h2>Corrections</h2><p>Readers and merchants can report inaccurate information through our <a href="/contact/">contact page</a>. We review the evidence and update records when appropriate.</p>
 <p>Read more <a href="/about/">about OnlineDecoded BFCM Deals</a>.</p>` }
 ];
-const trustNav = () => `<nav class="footer-cats" aria-label="About and policies">${TRUST.map(t=>`<a href="${t.path}">${esc(t.label)}</a>`).join(' ')} <a href="https://tools.onlinedecoded.com/">Free Tools</a> <a href="https://deals.onlinedecoded.com/">Deals &amp; Coupons</a></nav>`;
+const trustNav = () => `<nav class="footer-links" aria-label="OnlineDecoded">${TRUST.map(t=>`<a href="${t.path}">${esc(t.label)}</a>`).join('')}<a href="https://tools.onlinedecoded.com/">Free Tools</a><a href="https://deals.onlinedecoded.com/">Deals &amp; Coupons</a><a href="/">Black Friday Deals</a></nav>`;
 // ---- subscribe box and newsletter popup, shared by the home page and every other page
 const SUBSCRIBE = `    <section class="newsletter-section">
       <div class="wrap">
@@ -177,8 +185,6 @@ function page({ path, title, description, body, jsonld, active, updated }) {
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE.url}/og-image.png">
-${FONTS}
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${asset('/assets/app.css')}">
 ${SUBSCRIBE_ASSETS()}
 ${ld(jsonld)}
@@ -186,7 +192,7 @@ ${ld(jsonld)}
 <body>
 <div class="top-banner">⚡ Black Friday &amp; Cyber Monday 2026 software, hosting, AI &amp; VPN deals</div>
 <nav class="top-nav" aria-label="Deal categories"><div class="wrap top-nav-inner">
-<a class="brand" href="/">OnlineDecoded <span>BFCM Deals</span></a><ul class="nav"><li><a href="/">All Deals</a></li>${CATEGORIES.map((c) => `<li><a href="/${c.id}/"${c.id === active ? ' class="active"' : ''}>${esc(c.name)}</a></li>`).join('')}</ul></div></nav>
+<a class="brand" href="/"><img class="brand-mark" src="${SITE.icon}" width="32" height="32" alt=""><span>OnlineDecoded <strong>BFCM Deals</strong></span></a><ul class="nav"><li><a href="/">All Deals</a></li>${CATEGORIES.map((c) => `<li><a href="/${c.id}/"${c.id === active ? ' class="active"' : ''}>${esc(c.name)}</a></li>`).join('')}</ul></div></nav>
 <main class="wrap">
 ${body}
 </main>
@@ -194,8 +200,9 @@ ${SUBSCRIBE}
 ${POPUP}
 <footer><div class="wrap">
 ${trustNav()}
-<p>Affiliate disclosure: some links on this page are affiliate links. If you buy through them, OnlineDecoded may earn a commission at no extra cost to you.</p>
-<p>© 2026 ${esc(SITE.name)} · <a href="/">All Black Friday deals</a> · <a href="${SITE.parent}">OnlineDecoded.com</a> · Updated ${updated}</p>
+<p><strong>How we list deals.</strong> Each deal links to its own page with recorded dates and prices where available. Offers change often, so the price at the provider's checkout is the one that counts. Updated ${updated}.</p>
+<p><strong>Affiliate disclosure.</strong> Some links on this page are affiliate links. If you buy through them, OnlineDecoded may earn a commission at no extra cost to you.</p>
+<p class="muted">© 2026 <a href="${SITE.parent}/">OnlineDecoded</a></p>
 </div></footer>
 </body>
 </html>
@@ -297,7 +304,7 @@ for (const c of CATEGORIES) {
   const path = `/${c.id}/`;
   const description = `${list.length} Black Friday 2026 ${c.name.toLowerCase()} deals, including ${list.slice(0, 4).map((d) => d.name).join(', ')}. Compare discounts, deal prices and regular prices.`.slice(0, 158);
   const rows = list.map((d) => `<tr><td><a href="${dealUrl(d)}">${esc(d.name)}</a></td><td>${esc(d.discount)}<br><small>${esc(status(d))}</small></td><td>${esc(d.price || 'See offer')}</td><td>${esc(d.base || '—')}</td></tr>`).join('');
-  const cards = list.map((d) => `<article class="deal"><span class="tag">${esc(d.discount)}</span>
+  const cards = list.map((d) => `<article class="deal"><div class="deal-top">${logo(d)}<span class="tag">${esc(d.discount)}</span></div>
 <h3><a href="${dealUrl(d)}">${esc(d.name)} Black Friday Deal</a></h3>
 <p><strong>${esc(d.discount)}</strong> · ${esc(status(d))} · ${d.price ? esc(d.price) + (d.base ? ` (regular ${esc(d.base)})` : '') : 'See offer page for pricing'}<br>${esc(d.desc)}</p>
 <div class="row"><a class="claim" href="${esc(d.aff)}" target="_blank" rel="nofollow sponsored noopener">Check offer →</a><a class="more" href="${dealUrl(d)}">Details</a></div></article>`).join('');
@@ -343,9 +350,9 @@ const homeJsonld = { '@context': 'https://schema.org', '@graph': [
 ] };
 const quickRow = (d, i) => `
         <tr>
-          <td style="color:var(--muted); font-family:var(--font-mono); font-size:12px;">${i + 1}</td>
-          <td><a class="provider-link" href="${dealUrl(d)}" style="color:#f8fafc; font-weight:700;">${esc(d.name)}</a></td>
-          <td><span style="color:#818cf8; font-size:12px; font-weight:600;">${esc(label(d))}</span></td>
+          <td style="color:var(--muted); font-size:12px;">${i + 1}</td>
+          <td><div class="provider-cell">${logo(d)}<a class="provider-link" href="${dealUrl(d)}" style="color:var(--text); font-weight:700;">${esc(d.name)}</a></div></td>
+          <td><span style="color:var(--primary); font-size:12px; font-weight:600;">${esc(label(d))}</span></td>
           <td><span class="deal-badge-pill">${esc(d.discount)}</span><br><small style="color:var(--muted)">${esc(status(d))}</small></td>
           <td>
             <div class="table-actions">
@@ -357,10 +364,10 @@ const quickRow = (d, i) => `
 const dealCard = (d) => `
         <article class="deal-card" data-category="${d.cat}" data-s="${esc((d.name + ' ' + d.desc + ' ' + label(d)).toLowerCase())}">
           <div class="deal-card-top">
-            <span class="deal-category-tag">${esc(label(d))}</span>
+            ${logo(d)}
+            <div><h2><a href="${dealUrl(d)}">${esc(d.name)}</a></h2><span class="deal-category-tag">${esc(label(d))}</span></div>
             <span class="deal-badge">${esc(d.discount)}</span>
           </div>
-          <h2><a href="${dealUrl(d)}">${esc(d.name)}</a></h2>
           <p class="deal-intro">${esc(d.desc)}</p>
           <strong class="deal-subhead">Best features</strong>
           <ul class="deal-features">${CONTENT[d.slug].features.slice(0,5).map(([name]) => `<li>${esc(plain(name))}</li>`).join('')}</ul>
@@ -371,7 +378,7 @@ const dealCard = (d) => `
             <a class="btn-details" href="${dealUrl(d)}">Check Full Details</a>
           </div>
         </article>`;
-const searchCatalog = DEALS.map(d => ({ name:d.name, desc:d.desc, label:label(d), discount:d.discount, summary:offerSummary(d), href:dealUrl(d), aff:d.aff, search:(d.name+' '+d.desc+' '+label(d)+' '+d.discount+' '+d.slug).toLowerCase() }));
+const searchCatalog = DEALS.map(d => ({ logo:logoSrc(d), mark:logoText(d), hue:logoHue(d), name:d.name, desc:d.desc, label:label(d), discount:d.discount, summary:offerSummary(d), href:dealUrl(d), aff:d.aff, search:(d.name+' '+d.desc+' '+label(d)+' '+d.discount+' '+d.slug).toLowerCase() }));
 const searchJson = JSON.stringify(searchCatalog).replace(/</g, '\\u003c');
 write('index.html', `<!DOCTYPE html>
 <html lang="en">
@@ -382,7 +389,7 @@ write('index.html', `<!DOCTYPE html>
   <meta name="description" content="Discover the best Black Friday deals of 2026: 20 featured recommendations with offer dates, product features and links to detailed 2026 deal guides.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="${SITE.url}/">
-  <meta name="theme-color" content="#090a0f">
+  <meta name="theme-color" content="#157347">
   <link rel="icon" href="${SITE.icon}" sizes="any">
   <link rel="apple-touch-icon" href="${SITE.icon}">
   <meta property="og:type" content="website">
@@ -395,8 +402,6 @@ write('index.html', `<!DOCTYPE html>
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${SITE.url}/og-image.png">
-  ${FONTS}
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${asset('/assets/home.css')}">
   ${ld(homeJsonld)}
   <script src="${asset('/assets/home.js')}" defer></script>
@@ -408,7 +413,7 @@ write('index.html', `<!DOCTYPE html>
 
   <nav class="top-nav" aria-label="Main Category Navigation">
     <div class="wrap top-nav-inner">
-      <a class="brand-logo" href="/">OnlineDecoded <span>BFCM Deals</span></a>
+      <a class="brand-logo" href="/"><img class="brand-mark" src="${SITE.icon}" width="32" height="32" alt=""><span>OnlineDecoded <strong>BFCM Deals</strong></span></a>
       <ul class="nav-menu-list" id="topNavMenu">
         <li><a class="nav-link active" data-cat="all" href="/">All Deals</a></li>
 ${CATEGORIES.map((c) => `        <li><a class="nav-link" data-cat="${c.id}" href="/${c.id}/">${esc(c.nav)}</a></li>`).join('\n')}
@@ -527,12 +532,13 @@ ${POPUP}
 
   <footer>
     <div class="wrap">
+      ${trustNav()}
       <nav class="footer-cats" aria-label="Deal categories">
 ${CATEGORIES.map((c) => `        <a href="/${c.id}/">${esc(c.footer)}</a>`).join('\n')}
       </nav>
-      ${trustNav()}
-      <p style="margin-bottom:8px;">© 2026 ${esc(SITE.name)}. Powered by <a href="${SITE.parent}">OnlineDecoded.com</a>, a blog about blogging, WordPress, hosting and affiliate marketing.</p>
-      <p style="font-size:12px; color:#64748b;">Disclosures: When you buy through our links, we may earn an affiliate commission at no additional cost to you.</p>
+      <p><strong>About this site.</strong> ${esc(SITE.name)} is part of <a href="${SITE.parent}/">OnlineDecoded</a>, a blog about blogging, WordPress, hosting and affiliate marketing.</p>
+      <p><strong>Affiliate disclosure.</strong> When you buy through our links, we may earn an affiliate commission at no additional cost to you.</p>
+      <p class="muted">© 2026 OnlineDecoded</p>
     </div>
   </footer>
 </body>
@@ -547,10 +553,8 @@ write('404.html', `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page not found | ${esc(SITE.name)}</title>
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#090a0f">
+  <meta name="theme-color" content="#157347">
   <link rel="icon" href="${SITE.icon}" sizes="any">
-  ${FONTS}
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${asset('/assets/404.css')}">
 </head>
 <body>
